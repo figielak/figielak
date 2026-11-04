@@ -4,14 +4,16 @@ import LiveDot from '../ui/LiveDot.astro';
 import LiveBody from '../ui/LiveBody.astro';
 import LiveFooter from '../ui/LiveFooter.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n';
+import { timeAgo } from '../../lib/live';
 import { githubUrl } from '../../lib/contact';
 import { dotState } from '../../lib/live';
 import { GITHUB_PLACEHOLDER, type Github } from '../../lib/mocks/github';
 
 /**
- * A contribution total for the past year and its full 53-week heatmap,
- * cached 1 h (docs/architecture.md §3). Activity is supporting context;
- * repository and streak fields stay in the API for other clients.
+ * A low strip (docs/koncept.md §3.4): the year's contributions with the
+ * public repository count and streak, the full 53-week heatmap and the three
+ * most recently pushed repositories, cached 1 h (docs/architecture.md §3).
+ * When the source never answered, it collapses to a one-line status.
  *
  * With `endpoint` the tile renders as loading and fills itself in the
  * browser; without it, it shows `github` as given (mocks in /dev/tiles).
@@ -26,8 +28,12 @@ interface Props {
 const STALE_AFTER_MIN = 3 * 60;
 
 const { github, endpoint, area } = Astro.props;
-const t = useTranslations(getLangFromUrl(Astro.url));
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const d = github.data ?? GITHUB_PLACEHOLDER;
+/* Three rows are always reserved, so the card keeps its height with fewer repositories. */
+const ROWS = 3;
+const repos = (d.recentRepos ?? []).slice(0, ROWS);
 
 const summaryTemplate = t('github.summary');
 ---
@@ -36,58 +42,94 @@ const summaryTemplate = t('github.summary');
 	area={area}
 	label={t('tile.github')}
 	icon="github"
-	href={githubUrl}
-	external
 	dense
 	class="github-tile"
 	data-endpoint={endpoint}
 	data-stale-after={STALE_AFTER_MIN}
+	data-lang={lang}
+	data-no-repos={t('github.noRepos')}
 >
 	<LiveDot slot="meta" state={dotState(github.state)} />
 
-	<LiveBody state={github.state} errorText={t('github.unavailable')}>
+	<LiveBody state={github.state} errorText={t('github.unavailable')} compact>
 		<div class="github">
-			<p class="github-stat">
-				<span class="github-value tile-value" data-skeleton data-count aria-live="polite">{d.contributions}</span>
-				<span class="github-label" data-skeleton>{t('github.contributions')}</span>
-			</p>
-
-			<div
-				class="contrib"
-				role="img"
-				aria-label={summaryTemplate.replace('{n}', String(d.contributions))}
-				data-summary-template={summaryTemplate}
-			>
-				{
-					d.weeks.map((week, col) => (
-						<span class="contrib-week" style={`--col: ${col}`}>
-							{week.map((level) => (
-								<span class="contrib-day" data-level={github.state === 'loading' ? 0 : level} />
-							))}
-						</span>
-					))
-				}
+			<div class="gh-stats">
+				<p class="github-stat">
+					<span class="github-value tile-value" data-skeleton data-count aria-live="polite">{d.contributions}</span>
+					<span class="github-label" data-skeleton>{t('github.contributions')}</span>
+				</p>
+				<p class="gh-mini">
+					<span data-skeleton><span class="gh-repos-count">{d.repos}</span> {t('github.repos')}</span>
+					<span data-skeleton><span class="gh-streak">{d.streakDays}</span> {t('github.streak')}</span>
+				</p>
 			</div>
-			<div class="github-footer">
-				<span class="contrib-legend" aria-hidden="true">
-					{t('github.less')}
-					{[0, 1, 2, 3, 4].map((level) => <span class="contrib-day" data-level={level} />)}
-					{t('github.more')}
-				</span>
-				<LiveFooter live={github} staleOnly />
+
+			<div class="gh-map">
+				<div
+					class="contrib"
+					role="img"
+					aria-label={summaryTemplate.replace('{n}', String(d.contributions))}
+					data-summary-template={summaryTemplate}
+				>
+					{
+						d.weeks.map((week, col) => (
+							<span class="contrib-week" style={`--col: ${col}`}>
+								{week.map((level) => (
+									<span class="contrib-day" data-level={github.state === 'loading' ? 0 : level} />
+								))}
+							</span>
+						))
+					}
+				</div>
+				<div class="github-footer">
+					<span class="contrib-legend" aria-hidden="true">
+						{t('github.less')}
+						{[0, 1, 2, 3, 4].map((level) => <span class="contrib-day" data-level={level} />)}
+						{t('github.more')}
+					</span>
+					<LiveFooter live={github} staleOnly />
+				</div>
+			</div>
+
+			<div class="gh-recent">
+				<p class="gh-caption" data-skeleton>{t('github.recentRepos')}</p>
+				<ul class="gh-list" role="list">
+					{
+						Array.from({ length: ROWS }, (_, i) => repos[i]).map((repo, i) =>
+							repo ? (
+								<li>
+									<a class="gh-repo" href={repo.url} target="_blank" rel="noopener noreferrer" data-skeleton>
+										<span class="gh-repo-name">{repo.name}</span>
+										<span class="gh-repo-meta">{[repo.language, timeAgo(new Date(repo.pushedAt), lang)].filter(Boolean).join(' · ')}</span>
+									</a>
+								</li>
+							) : (
+								<li data-empty={i === 0 && github.state !== 'loading' ? 'none' : 'spare'} data-skeleton>
+									{i === 0 && github.state !== 'loading' ? t('github.noRepos') : '\u00a0'}
+								</li>
+							),
+						)
+					}
+				</ul>
 			</div>
 		</div>
 	</LiveBody>
-	<span slot="footer">{t('github.profile')} ↗</span>
+	<a slot="footer" class="github-profile" href={githubUrl} target="_blank" rel="noopener noreferrer">{t('github.profile')} ↗</a>
 </Tile>
 
 <script>
 	import { setText, watchLive } from '../../scripts/live';
+	import { timeAgo } from '../../lib/live';
 	import type { GithubData } from '../../lib/server/github';
 
+	const ROWS = 3;
+
 	for (const tile of document.querySelectorAll<HTMLElement>('.github-tile[data-endpoint]')) {
+		const { lang = 'pl', noRepos = '' } = tile.dataset;
 		watchLive<GithubData>(tile, (data) => {
 			setText(tile.querySelector('.github-value'), String(data.contributions));
+			setText(tile.querySelector('.gh-repos-count'), String(data.repos));
+			setText(tile.querySelector('.gh-streak'), String(data.streakDays));
 			const chart = tile.querySelector<HTMLElement>('.contrib');
 			if (chart) {
 				const summary = (chart.dataset.summaryTemplate ?? '').replace('{n}', String(data.contributions));
@@ -96,20 +138,171 @@ const summaryTemplate = t('github.summary');
 
 			const days = tile.querySelectorAll('.contrib .contrib-day');
 			data.weeks.flat().forEach((level, i) => days[i]?.setAttribute('data-level', String(level)));
+
+			const repos = (data.recentRepos ?? []).slice(0, ROWS);
+			const rows = Array.from({ length: ROWS }, (_, i) => {
+				const li = document.createElement('li');
+				const repo = repos[i];
+				if (repo) {
+					const a = document.createElement('a');
+					a.className = 'gh-repo';
+					a.href = repo.url;
+					a.target = '_blank';
+					a.rel = 'noopener noreferrer';
+					const name = document.createElement('span');
+					name.className = 'gh-repo-name';
+					name.textContent = repo.name;
+					const meta = document.createElement('span');
+					meta.className = 'gh-repo-meta';
+					meta.textContent = [repo.language, timeAgo(new Date(repo.pushedAt), lang)].filter(Boolean).join(' · ');
+					a.append(name, meta);
+					li.append(a);
+				} else if (i === 0) {
+					li.dataset.empty = 'none';
+					li.textContent = noRepos;
+				} else {
+					li.dataset.empty = 'spare';
+					li.textContent = '\u00a0';
+				}
+				return li;
+			});
+			tile.querySelector('.gh-list')?.replaceChildren(...rows);
 		});
 	}
 </script>
 
 <style>
-	/* Reserve the same footprint for a quiet year, skeleton and unavailable data. */
+	:global(.github-tile) {
+		container-type: inline-size;
+	}
+
+	/* A quiet year, the skeleton and real data share one footprint: all three
+	   zones are always rendered. Narrow: stacked; wider: stats beside the
+	   repositories, then the whole strip in one row. */
 	.github {
+		display: grid;
+		grid-template-areas: 'stats' 'map' 'recent';
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-xl);
+		min-width: 0;
+	}
+
+	.gh-stats {
+		grid-area: stats;
+	}
+
+	.gh-map {
+		grid-area: map;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		gap: var(--space-sm);
-		height: 100%;
-		min-height: calc(var(--dashboard-row-min) + var(--space-3xl));
 		min-width: 0;
+	}
+
+	.gh-recent {
+		grid-area: recent;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+		min-width: 0;
+	}
+
+	@container (min-width: 560px) {
+		.github {
+			grid-template-areas: 'stats recent' 'map map';
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+	}
+
+	@container (min-width: 880px) {
+		.github {
+			grid-template-areas: 'stats map recent';
+			grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr) minmax(0, 1.4fr);
+			gap: var(--space-3xl);
+			align-items: center;
+		}
+	}
+
+	.gh-mini {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2xs) var(--space-lg);
+		margin: var(--space-sm) 0 0;
+		font-family: var(--font-mono);
+		font-size: var(--size-label);
+		color: var(--text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.gh-mini :global(.gh-repos-count),
+	.gh-mini :global(.gh-streak) {
+		color: var(--text);
+	}
+
+	.gh-caption {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: var(--size-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+
+	.gh-list {
+		display: grid;
+		gap: var(--space-2xs);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: var(--size-small);
+	}
+
+	.gh-list :global(li) {
+		min-width: 0;
+		line-height: 1.5;
+		color: var(--text-muted);
+	}
+
+	.gh-list :global(li[data-empty='spare']) {
+		visibility: hidden;
+	}
+
+	.gh-list :global(.gh-repo) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-md);
+		min-width: 0;
+		color: var(--text);
+	}
+
+	.gh-list :global(.gh-repo:hover .gh-repo-name) {
+		text-decoration: underline;
+	}
+
+	.gh-list :global(.gh-repo-name) {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.gh-list :global(.gh-repo-meta) {
+		flex: none;
+		font-family: var(--font-mono);
+		font-size: var(--size-label);
+		color: var(--text-muted);
+	}
+
+	.github-profile {
+		color: inherit;
+	}
+
+	.github-profile:hover {
+		color: var(--text);
+		text-decoration: underline;
 	}
 
 	.github-stat {

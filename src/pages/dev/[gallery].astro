@@ -88,6 +88,20 @@ export function getStaticPaths() {
 			<TileLabel>quiet year</TileLabel>
 			<GithubTile github={mockQuietGithub()} />
 		</div>
+		<div class="github-example" data-github-case="few-repos">
+			<TileLabel>one repository, long name</TileLabel>
+			<GithubTile github={{
+				state: 'ok',
+				data: {
+					...mockGithub().data!,
+					recentRepos: [{ ...mockGithub().data!.recentRepos[0], name: 'a-very-long-repository-name'.repeat(4) }],
+				},
+			}} />
+		</div>
+		<div class="github-example" data-github-case="no-repos">
+			<TileLabel>no repositories</TileLabel>
+			<GithubTile github={{ state: 'ok', data: { ...mockGithub().data!, recentRepos: [] } }} />
+		</div>
 		<div class="github-example" data-github-case="live">
 			<TileLabel>live endpoint</TileLabel>
 			<GithubTile github={{ state: 'loading' }} endpoint="/api/github" />

@@ -131,6 +131,8 @@
 	"github.less": "mniej",
 	"github.more": "więcej",
 	"github.unavailable": "GitHub chwilowo niedostępny",
+	"github.recentRepos": "Ostatnio zmieniane",
+	"github.noRepos": "Brak publicznych repozytoriów",
 	"stats.cpu": "CPU",
 	"stats.ram": "RAM",
 	"stats.gpu": "GPU",

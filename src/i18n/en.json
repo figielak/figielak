@@ -129,6 +129,8 @@
 	"github.less": "less",
 	"github.more": "more",
 	"github.unavailable": "GitHub unavailable right now",
+	"github.recentRepos": "Recently pushed",
+	"github.noRepos": "No public repositories",
 	"stats.cpu": "CPU",
 	"stats.ram": "RAM",
 	"stats.gpu": "GPU",

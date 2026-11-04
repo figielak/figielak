@@ -2,7 +2,7 @@
 <!-- ≤ 40 lines. Maintained by `telos status set <key>=<value>`; never edit by hand.
      Holds pointers only: phase state lives in ROADMAP, task state in the task file. -->
 Phase: 02-dev-log-refresh
-Task: 02-03
+Task: 02-04
 Next: /telos:do
 Blockers: none
 Awaiting user: none
@@ -15,6 +15,6 @@ Awaiting user: none
 
 ## Recent
 <!-- max 3, newest first: "- NN-MM done: one line" -->
+- 02-03 done: compact GitHub strip with error variant
 - 02-02 done: recent repositories in GitHub data
 - 02-01 done: Dev Log contract updated for refreshed cards
-- 01-07 done: Aligned Dev Log references and verified bilingual flows, historical screenshots and private access

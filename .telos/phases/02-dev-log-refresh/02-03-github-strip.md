@@ -2,7 +2,7 @@
 id: 02-03
 title: Build the compact GitHub strip with an error variant
 type: code
-status: approved    # draft | approved | in-progress | done | blocked | reverted
+status: done        # draft | approved | in-progress | done | blocked | reverted
 critical: false
 effort: normal      # normal | hard
 depends: ["02-01", "02-02"]
@@ -54,11 +54,15 @@ Turn the GitHub card into a low strip with stats, the year map and three recent 
 - src/pages/dev/[gallery].astro: add few-repositories and long-name examples.
 
 ## Acceptance
-- [ ] all listed tests pass
-- [ ] `npm run build` → exit 0
-- [ ] At 1280×720 the strip is visibly lower than the previous card and shows stats, map and three repositories in PL and EN.
-- [ ] The private panel does not change.
+- [x] all listed tests pass
+- [x] `npm run build` → exit 0
+- [x] At 1280×720 the strip is visibly lower than the previous card and shows stats, map and three repositories in PL and EN.
+- [x] The private panel does not change.
 
 ## Result
+GithubTile is now a low strip in three zones (stats with repository count and streak, 53-week map with legend, three recent repositories), laid out by container queries: stacked, then two-up, then one row from 880 px. The tile no longer links as a whole; repository rows and a footer profile link are real links.
+LiveBody got an opt-in compact prop: in the error state the content is dropped and only the status line remains (118 px vs 200/318/357 px at 1168/753/343 px wide).
+Checks (temporary browser runs on dev, nothing committed): gallery ok, stale, loading, quiet and empty-repo cases share height, long names ellipsise, no horizontal overflow at 1280, 800 and 390 px, PL and EN text; build exit 0.
+Deviations: none
 <!-- filled by do: 3–5 lines (audit: ≤ 10, findings + proposed follow-ups)
      last line always: "Deviations: none" or "Deviations: path — why" -->

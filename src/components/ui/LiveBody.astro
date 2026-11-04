@@ -17,14 +17,16 @@ interface Props {
 	state: LiveState;
 	errorText: string;
 	class?: string;
+	/** In the error state the content is dropped and the message takes only its own line (docs/design.md §4). */
+	compact?: boolean;
 }
 
-const { state, errorText, class: className } = Astro.props;
+const { state, errorText, class: className, compact = false } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 const hidden = state === 'loading' || state === 'error';
 ---
 
-<div class:list={['live-body', className]} data-live={state}>
+<div class:list={['live-body', className]} data-live={state} data-compact={compact ? '' : undefined}>
 	<div class="live-content" aria-hidden={hidden ? 'true' : undefined}>
 		<slot />
 	</div>
@@ -50,6 +52,16 @@ const hidden = state === 'loading' || state === 'error';
 
 	.live-body[data-live='error'] > .live-content {
 		visibility: hidden;
+	}
+
+	.live-body[data-compact][data-live='error'] > .live-content {
+		display: none;
+	}
+
+	.live-body[data-compact][data-live='error'] > .live-error {
+		position: static;
+		place-items: center start;
+		text-align: left;
 	}
 
 	.live-body:not([data-live='loading']) > .live-loading,
