@@ -29,7 +29,7 @@ System wizualny obowiązuje w obu układach: te same tokeny, ten sam `Tile`, te 
 Charakter: **profesjonalnie, ale z lekkim luzem.** Konkretne informacje podane czytelnie, z drobnymi elementami osobowości (dane na żywo, easter eggi).
 
 Główna inspiracja wizualna: „żywy dashboard” w stylu lucashdo (kafle z danymi na żywo, etykiety uppercase, duże liczby).
-Publiczny **Dev Log** uzupełnia CV i projekty: pokazuje bieżącą pracę, aktywność, naukę i mały osobisty akcent. Jest spokojniejszy, z pięcioma kartami i większą ilością oddechu. Gęsty panel operacyjny zostaje w trybie prywatnym. Wizytówka i korepetycje zachowują układ dossier.
+Publiczny **Dev Log** uzupełnia CV i projekty: pokazuje bieżącą pracę, aktywność, naukę i mały osobisty akcent. Jest spokojniejszy, z czterema kartami i większą ilością oddechu. Gęsty panel operacyjny zostaje w trybie prywatnym. Wizytówka i korepetycje zachowują układ dossier.
 
 ---
 
@@ -40,7 +40,7 @@ Publiczny **Dev Log** uzupełnia CV i projekty: pokazuje bieżącą pracę, akty
 | Wizytówka | `figielak.dev` | rekruterzy, potencjalni współpracownicy | w kilka sekund: kim jestem, co umiem, jak się skontaktować |
 | Projekty | `figielak.dev/projects` | rekruterzy, ciekawscy | lista projektów i opisy (case studies) w MDX |
 | Korepetycje | `figielak.dev/maths` | uczniowie, rodzice | kim jestem, jak wyglądam, gdzie studiuję, szybki kontakt; w przyszłości dostępność i rezerwacja online |
-| Dev Log | `/dashboard`, `/en/dashboard` | rekruterzy, współpracownicy i ciekawscy | nad czym pracuję, czego się uczę i co dzieje się poza CV; pięć uporządkowanych kafli |
+| Dev Log | `/dashboard`, `/en/dashboard` | rekruterzy, współpracownicy i ciekawscy | nad czym pracuję, czego się uczę i co dzieje się poza CV; cztery uporządkowane kafle i Last.fm w stopce |
 | Dashboard prywatny | `/dashboard/private`, `/en/dashboard/private` | ja | panel operacyjny: usługi i serwer, backup, deploye, statystyki strony, korepetycje, wygasające rzeczy i edycja celu |
 
 **Decyzja:** główną strukturą są **ścieżki** (jeden projekt Astro, wspólne komponenty, jedna domena dla SEO).
@@ -197,7 +197,7 @@ Adresy pozostają bez zmian; **Dev Log** jest nazwą w obu wersjach nawigacji. M
 | nagłówek `h1` | Poza CV. | Beyond the CV. |
 | podtytuł | Nad czym pracuję, czego się uczę i co gra w tle. | What I’m building, what I’m learning, and what’s playing in the background. |
 
-**Dokładnie pięć publicznych kafli**, w tej samej kolejności DOM, czytania i przechodzenia klawiaturą na każdym ekranie:
+**Dokładnie cztery publiczne kafle**, w tej samej kolejności DOM, czytania i przechodzenia klawiaturą na każdym ekranie:
 
 | Kolejność / obszar | Rola | Zawartość |
 |---|---|---|
@@ -205,9 +205,10 @@ Adresy pozostają bez zmian; **Dev Log** jest nazwą w obu wersjach nawigacji. M
 | 2. `waka` | Kodowanie / Coding | suma czasu bieżącego tygodnia (od poniedziałku, Europe/Warsaw) i krótki rozkład maksymalnie trzech nazwanych języków z resztą podpisaną „inne X%” (`/api/waka`, dotychczasowe filtrowanie kodu bez Markdownu). Bez słupków dziennych i czasu dziś; pusty tydzień jest poprawnym wynikiem, a brak języków wymaga spokojnego wyjaśnienia, bez sztucznego „Inne 100%” |
 | 3. `github` | GitHub | suma kontrybucji z jawnym okresem, roczna mapa aktywności na całą szerokość i link do profilu (`/api/github`). Bez streaka i licznika repozytoriów; to kontekst aktywności, nie ocena produktywności ani liczba commitów |
 | 4. `experiment` | Eksperymenty / Experiments | krótko o nauce i celu technicznym, początkowo istniejący homelab; link do opisu projektu zgodny z językiem. Treść redakcyjna oparta na udokumentowanych faktach, bez telemetrii infrastruktury |
-| 5. `music` | Po godzinach / After hours | mały akcent osobisty: bieżący lub ostatni utwór z Last.fm (`/api/music`), wykonawca i kompaktowa okładka. Bez top artystów. Opcjonalny 30-sekundowy podgląd iTunes tylko po kliknięciu, bez autoplay; bez URL podglądu nie ma przycisku |
 
-Karta `experiment` i tekst zadania w `build` są utrzymywane ręcznie (`src/lib/dev-log.ts` + i18n), bez CMS; jedyne dane na żywo w `build` to ostatni commit z istniejącego `/api/github`. Ostatni commit, GitHub, WakaTime i muzyka zachowują cztery stany (ładowanie, OK, nieaktualne, błąd) i stały rozmiar między stanami. Zerowa aktywność jest poprawnymi danymi; nieaktualny utwór nie może sugerować, że gra właśnie teraz. Najpierw mock, potem prawdziwe źródła (design.md §6).
+Karta `experiment` i tekst zadania w `build` są utrzymywane ręcznie (`src/lib/dev-log.ts` + i18n), bez CMS; jedyne dane na żywo w `build` to ostatni commit z istniejącego `/api/github`. Ostatni commit, GitHub, WakaTime i Last.fm w stopce zachowują cztery stany (ładowanie, OK, nieaktualne, błąd) i stały rozmiar między stanami. Zerowa aktywność jest poprawnymi danymi; nieaktualny utwór nie może sugerować, że gra właśnie teraz.
+
+**Muzyka to mały dodatek w stopce, nie karta** (`LastfmPopover`, tylko w trybie publicznym): pozycja „♫ LAST.FM” przed „Terminal”, w stylu pozostałych pozycji stopki, z małą czerwoną kropką tylko wtedy, gdy Last.fm zgłasza scrobblowanie i dane są świeże. Popover nad stopką otwiera najechanie, fokus z klawiatury albo kliknięcie/dotknięcie; kliknięcie zostawia go otwartego. Zamyka go `Esc`, kliknięcie obok, ponowne kliknięcie, a na dotyku też przycisk ×. W środku: „Teraz słucham” albo „Ostatnio słuchane”, okładka 48×48, tytuł, wykonawca i „Profil ↗” (URL z `LASTFM_USER` w `/api/music`). Przy błędzie API tylko spokojny komunikat. Bez odtwarzacza i paska postępu: Last.fm podaje scrobble, nie pozycję w utworze. Kafel `MusicTile` z podglądem iTunes zostaje w galerii, poza kompozycją Dev Logu. Najpierw mock, potem prawdziwe źródła (design.md §6).
 
 **Układ publiczny** — jawne `grid-template-areas`, bez wymuszania wysokości ekranu. Rozmiar kart wynika z treści i hierarchii; odstępy i wysokości tylko z tokenów (design.md §4).
 
@@ -215,22 +216,22 @@ Karta `experiment` i tekst zadania w `build` są utrzymywane ręcznie (`src/lib/
 ≥ 1024px (6 kolumn)
 "build build build build waka waka"
 "github github github github github github"
-"experiment experiment experiment music music music"
+"experiment experiment experiment experiment experiment experiment"
 
 640–1023px (4 kolumny)
 "build      build      build build"
 "waka       waka       waka  waka"
 "github     github     github github"
-"experiment experiment music music"
+"experiment experiment experiment experiment"
 
 < 640px (2 kolumny)
 "build      build"
 "waka       waka"
 "github     github"
-"experiment music"
+"experiment experiment"
 ```
 
-Bieżąca praca dominuje treścią i rozmiarem; na desktopie zajmuje cztery z sześciu kolumn. GitHub jest osobnym pasem na całą szerokość, żeby heatmapa miała duże kratki. Na telefonie trzy pierwsze karty zajmują całe rzędy, a eksperymenty i muzyka stoją obok siebie w dwóch kolumnach.
+Bieżąca praca dominuje treścią i rozmiarem; na desktopie zajmuje cztery z sześciu kolumn. GitHub jest osobnym pasem na całą szerokość, żeby heatmapa miała duże kratki. Eksperymenty zamykają siatkę pasem na całą szerokość, także na telefonie (dwa tory siatki zostają).
 
 Karty są płaskie i nieprzezroczyste, bez poświaty w tle; każda ma etykietę, jedną główną wartość, 1–2 linie kontekstu i stopkę z akcją (design.md §4). Pod wprowadzeniem jest jedna linia „zaktualizowano X temu”, a kropki w rogach kart pojawiają się tylko przy problemie (design.md §2). Punktem odniesienia jest zajawka Dev Logu na wizytówce: jeden rytm, płaskie tło, jasne separatory. Publiczna strona może scrollować również na desktopie; nie rozciąga kart, by wypełnić viewport.
 
@@ -270,7 +271,7 @@ Każdy kafel czyta własny `/api/private/*` za tym samym strażnikiem co strona 
 
 Usunięte: now page „Teraz” (zastąpiona edycją celu).
 
-Istniejące integracje: Last.fm (utwór i top artyści), WakaTime, Hardcover i cel (`goal`, edytowany w trybie prywatnym); terminal na całej stronie (design.md §5) i podgląd utworu. Publiczny Dev Log zachowuje tylko uproszczone GitHub, WakaTime i muzykę oraz dwie karty redakcyjne (§3.4). Książki, top artyści i podgląd celu należą do historycznej kompozycji dashboardu; usunięcie ich z tej strony nie usuwa integracji ani komend terminala.
+Istniejące integracje: Last.fm (utwór i top artyści), WakaTime, Hardcover i cel (`goal`, edytowany w trybie prywatnym); terminal na całej stronie (design.md §5) i podgląd utworu. Publiczny Dev Log zachowuje tylko uproszczone GitHub i WakaTime, dwie karty redakcyjne oraz Last.fm w stopce (§3.4). Książki, top artyści i podgląd celu należą do historycznej kompozycji dashboardu; usunięcie ich z tej strony nie usuwa integracji ani komend terminala.
 
 Na później:
 - Zdjęcia (fotografia)
@@ -289,5 +290,5 @@ Fazy prac i bieżący stan prowadzi Telos (`.telos/ROADMAP.md`, `.telos/STATUS.m
 - **Projekty:** treści case study (rehype-mermaid dochodzi razem z pierwszym diagramem), kolejne projekty (filtry od ok. 6).
 - **Korepetycje:** teksty to szkic, cena do wpisania (`XX zł`); widok czeka za planszą „W przygotowaniu” (`src/lib/tutoring.ts`, §3.3); potem rezerwacja przez Cal.com.
 - **Motywy:** jasny i „crazy” (design.md §7).
-- **Dev Log:** wdrożyć kontrakt pięciu kart z §3.4, uprościć dane pomocnicze i zachować niezależność panelu prywatnego; zadania prowadzi faza `01-dev-log` w Telos.
-- **Kafle:** reszta z §4 — zdjęcia, Snake, Konami code; ewentualne miejsce wymaga osobnej decyzji, bez poszerzania zestawu pięciu kart Dev Logu.
+- **Dev Log:** wdrożyć kontrakt czterech kart z §3.4, uprościć dane pomocnicze i zachować niezależność panelu prywatnego; zadania prowadzi faza `01-dev-log` w Telos.
+- **Kafle:** reszta z §4 — zdjęcia, Snake, Konami code; ewentualne miejsce wymaga osobnej decyzji, bez poszerzania zestawu czterech kart Dev Logu.

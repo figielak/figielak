@@ -7,7 +7,7 @@
   </picture>
 </a>
 
-<p>My personal site: a profile, projects and a <b>five-card Dev Log</b>. Graphite, rounded tiles, one red accent.</p>
+<p>My personal site: a profile, projects and a <b>four-card Dev Log</b>. Graphite, rounded tiles, one red accent.</p>
 
 <p>
   <a href="https://figielak.dev/en/"><b>figielak.dev</b></a> ·
@@ -27,7 +27,7 @@
 <details>
 <summary><b>Historical production screenshots — before the Dev Log redesign</b></summary>
 
-<p>These captures document the previous layout. The current source uses the five-card composition described below.</p>
+<p>These captures document the previous layout. The current source uses the four-card composition described below.</p>
 
 <img src=".github/assets/dashboard.webp" alt="Historical public dashboard before Dev Log: weather, homelab telemetry and the previous widget collection">
 
@@ -35,7 +35,7 @@
   <tr>
     <td width="42%"><a href="https://figielak.dev/en/"><img src=".github/assets/home.webp" alt="Profile page: sticky identity card on the left, featured projects and experience on the right"></a></td>
     <td width="42%"><a href="https://figielak.dev/en/projects"><img src=".github/assets/projects.webp" alt="Projects page: one featured project and a list below it"></a></td>
-    <td width="16%"><img src=".github/assets/dashboard-mobile.webp" alt="Historical mobile dashboard before the five-card Dev Log"></td>
+    <td width="16%"><img src=".github/assets/dashboard-mobile.webp" alt="Historical mobile dashboard before the current Dev Log"></td>
   </tr>
 </table>
 
@@ -45,8 +45,8 @@
 
 ## Highlights
 
-- **A focused Dev Log.** Five ordered cards: current work, GitHub activity, weekly coding,
-  experiments and after-hours music. Current work leads; phones keep a two-column bento.
+- **A focused Dev Log.** Four ordered cards: current work, weekly coding, GitHub activity and
+  experiments, with Last.fm as a small footer popover. Current work leads; phones keep a two-column bento.
 - **Live data, honestly shown.** Dev Log reads GitHub, WakaTime and Last.fm through the site's
   own `/api/*` with server-side caching — no API keys in the browser. Every live tile has four
   states (loading, OK, stale, error) and keeps its size. The home teaser retains time, weather
@@ -80,7 +80,7 @@ flowchart LR
 |---|---|---|
 | Profile | [`/`](https://figielak.dev/en/) | recruiters and collaborators — who I am, what I do, how to reach me |
 | Projects | [`/projects`](https://figielak.dev/en/projects) | a featured project, a list and case studies in MDX |
-| Dev Log | [`/dashboard`](https://figielak.dev/en/dashboard) | current work, GitHub activity, weekly coding, experiments and music |
+| Dev Log | [`/dashboard`](https://figielak.dev/en/dashboard) | current work, weekly coding, GitHub activity, experiments and a Last.fm footer entry |
 | Private dashboard | `/dashboard/private` | me — behind a password |
 | Tutoring | `/maths` | students and parents (Polish only, in preparation) |
 

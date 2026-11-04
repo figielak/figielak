@@ -5,7 +5,7 @@ import CurrentWorkTile from '../tiles/CurrentWorkTile.astro';
 import GithubTile from '../tiles/GithubTile.astro';
 import WakaTile from '../tiles/WakaTile.astro';
 import ExperimentTile from '../tiles/ExperimentTile.astro';
-import MusicTile from '../tiles/MusicTile.astro';
+import LastfmPopover from '../ui/LastfmPopover.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n';
 
 const lang = getLangFromUrl(Astro.url);
@@ -15,19 +15,19 @@ const t = useTranslations(lang);
 const lg = [
 	'build build build build waka waka',
 	'github github github github github github',
-	'experiment experiment experiment music music music',
+	'experiment experiment experiment experiment experiment experiment',
 ];
 const md = [
 	'build build build build',
 	'waka waka waka waka',
 	'github github github github',
-	'experiment experiment music music',
+	'experiment experiment experiment experiment',
 ];
 const base = [
 	'build build',
 	'waka waka',
 	'github github',
-	'experiment music',
+	'experiment experiment',
 ];
 ---
 
@@ -49,9 +49,10 @@ const base = [
 		<WakaTile area="waka" waka={{ state: 'loading' }} endpoint="/api/waka" />
 		<GithubTile area="github" github={{ state: 'loading' }} endpoint="/api/github" />
 		<ExperimentTile area="experiment" />
-		<MusicTile area="music" music={{ state: 'loading' }} endpoint="/api/music" />
 	</BentoLayout>
-	<DashboardSwitch to="private" />
+	<DashboardSwitch to="private">
+		<LastfmPopover endpoint="/api/music" />
+	</DashboardSwitch>
 </section>
 
 <script>

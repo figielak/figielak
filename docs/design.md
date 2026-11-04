@@ -72,6 +72,7 @@ Na razie jeden motyw: **ciemny**. Wszystkie kolory definiuję jako tokeny (Tailw
 | `--chart-rest` | `rgb(255 255 255 / 0.12)` | reszta wykresu po częściach z rangą, np. „inne” w pasku języków |
 | `--nav-active` | `rgb(255 36 69 / 0.22)` | tło aktywnej zakładki w nawigacji |
 | `--nav-glass` | `rgb(14 14 16 / 0.9)` | tło przyklejonej nawigacji na telefonie (koncept.md §2) |
+| `--surface-popover` / `--border-popover` | `#19191C` / `#34343A` | popover nad stopką Dev Logu (Last.fm) |
 | `--surface-glass` | `rgb(22 22 24 / 0.55)` | półprzezroczysty kafel na dashboardzie (z rozmyciem tła `--glass-blur`) |
 | `--spotlight` | `rgb(255 36 69 / 0.6)` | światło na ramkach kafli wokół kursora (dashboard) |
 | `--scrim` / `--scrim-soft` | `rgb(0 0 0 / 0.85)` / `rgb(0 0 0 / 0.5)` | gradient pod tekstem na okładkach (np. muzyka) |
@@ -82,6 +83,7 @@ Zasady:
 - **Kropki stanu: czerwień tylko przy problemie.** Czerwień czyta się jak „awaria”, więc gdyby świeciła wszędzie, prawdziwy problem zginąłby w tłumie.
   - Kropka w rogu kafla (świeżość danych): świeże dane — `--text-subtle`, bez pulsu; nieaktualne dane i błąd — `--status-down` (czerwień). Kafle, które nie mogą być nieaktualne (zegar, zajawka dashboardu), nie mają kropki.
   - Status rzeczy (usługi, deploy, „online”, „teraz gra”, status na wizytówce): działa — `--status-ok` (zielony); nie działa — `--status-down`; brak danych lub bezczynność — `--text-subtle`.
+  - Wyjątek: scrobblowanie przy „♫ LAST.FM” w stopce Dev Logu ma czerwoną kropkę (`--status-down`), bo stoi obok czerwonej nuty i znika, gdy nic nie gra (decyzja 2026-11-04).
   - Pulsują tylko rzeczy dziejące się teraz: status na wizytówce („Otwarty na staż”), „teraz gra”, trwający build.
 - **Paski** (postęp, CPU/RAM/dysk) mają neutralne wypełnienie `--text-muted`. Paski homelaba robią się czerwone (`--status-down`) od progu zajętości (85%). Bieżący stopień skali powietrza ma kolor `--text`.
 - Inne kolory semantyczne (np. skala jakości powietrza) są dozwolone, jeśli poprawiają czytelność — wtedy dodaję je jako tokeny.
@@ -105,7 +107,7 @@ Zasady:
 | Tytuł w kaflu | Satoshi | 16–18px | 500 | |
 | Nagłówek hero | Satoshi | 28–36px | 700 | |
 | Duża liczba | mono | 32–48px | 700 | |
-| Główna wartość karty Dev Logu | mono | 24–30px (`--size-value`), w karcie węższej niż 260px rozmiar tytułu | 700 | jedna na kartę, ta sama we wszystkich pięciu (`.tile-value`): nazwa, suma, liczba, tytuł utworu |
+| Główna wartość karty Dev Logu | mono | 24–30px (`--size-value`), w karcie węższej niż 260px rozmiar tytułu | 700 | jedna na kartę, ta sama we wszystkich (`.tile-value`): nazwa, suma, liczba |
 
 ---
 
@@ -115,11 +117,11 @@ Reguły poniżej dotyczą **widoków bento**: publicznego Dev Logu i prywatnego 
 **Wizytówka i korepetycje rządzą się własnymi zasadami** — patrz koncept.md §3.1, §3.3 i podsumowanie na końcu tej sekcji. Projekty to lista (koncept.md §3.2): wiersze dossier na całą szerokość.
 
 - **Kolumny:** 6 od 1024px, 4 na tablecie (640–1023px), **2 na telefonie (<640px)**. Kolejność obszarów jest jawna dla każdego breakpointu, zgodnie z koncept.md §3.4; nie polegam na automatycznym rozmieszczaniu.
-- **Publiczny Dev Log — wysokość z treści:** wprowadzenie i pięć kart mogą scrollować na każdym ekranie. Bez `fill`, `tall` i `dense` wymuszających wypełnienie viewportu lub kompresję treści. Nie obowiązuje dawny cel „jeden ekran od 1440×900”.
-- **Hierarchia publiczna:** dominująca bieżąca praca (`build`), potem WakaTime, GitHub, eksperymenty i muzyka; taki sam porządek DOM, czytania i tabulacji. Desktop: `build` ×4 + WakaTime ×2, niżej GitHub na całą szerokość (×6, większe kratki heatmapy), na dole eksperymenty ×3 + muzyka ×3. Tablet: `build`, WakaTime i GitHub po ×4 w osobnych rzędach (WakaTime układa wtedy języki obok sumy), potem eksperymenty ×2 + muzyka ×2. Telefon: `build`, WakaTime i GitHub po dwa pola w osobnych rzędach, eksperymenty i muzyka po jednym polu obok siebie. Dwa tory siatki zostają także tam, gdzie karta zajmuje całą szerokość.
+- **Publiczny Dev Log — wysokość z treści:** wprowadzenie i cztery karty mogą scrollować na każdym ekranie. Bez `fill`, `tall` i `dense` wymuszających wypełnienie viewportu lub kompresję treści. Nie obowiązuje dawny cel „jeden ekran od 1440×900”.
+- **Hierarchia publiczna:** dominująca bieżąca praca (`build`), potem WakaTime, GitHub i eksperymenty; taki sam porządek DOM, czytania i tabulacji. Desktop: `build` ×4 + WakaTime ×2, niżej GitHub na całą szerokość (×6, większe kratki heatmapy), na dole eksperymenty ×6. Tablet: `build`, WakaTime i GitHub po ×4 w osobnych rzędach (WakaTime układa wtedy języki obok sumy), potem eksperymenty ×4. Telefon: każda karta na dwa pola, w osobnych rzędach. Dwa tory siatki zostają także tam, gdzie karta zajmuje całą szerokość.
 - **Jednolita budowa karty Dev Logu:** etykieta mono, jedna główna wartość (`.tile-value`, §3), 1–2 linie kontekstu, stopka z akcją. Karty nie mają sztywnych `min-height` w widoku; rząd wyrównuje się do najwyższej karty, a stały rozmiar stanów zapewnia rezerwa wewnątrz kafla.
 - **Oddech w Dev Logu:** odstępy między kartami `--space-lg`, padding `--tile-padding`, odstęp wprowadzenia od siatki `--space-3xl`; wewnątrz kart odpowiednie wartości skali `--space-*`. Kolory, promienie i odstępy wyłącznie z tokenów, bez nowych wartości w komponentach. Zachowuję ciemne powierzchnie, czerwony akcent, mono i subtelną poświatę (§1–3).
-- **Stałe rozmiary danych na żywo:** GitHub, WakaTime i muzyka mają dla danego breakpointu taki sam rozmiar we wszystkich czterech stanach (§6). Wysokość rezerwuje miejsce na treść i komunikaty; nie wynika z aktualnej odpowiedzi API. Długie nazwy i tagi mieszczą się w karcie bez poziomego przewijania strony.
+- **Stałe rozmiary danych na żywo:** GitHub, WakaTime i popover Last.fm mają dla danego breakpointu taki sam rozmiar we wszystkich czterech stanach (§6). Wysokość rezerwuje miejsce na treść i komunikaty; nie wynika z aktualnej odpowiedzi API. Długie nazwy i tagi mieszczą się w karcie bez poziomego przewijania strony.
 - **Prywatny dashboard — dotychczasowy kontrakt:** jeden ekran od 1280×720, gęsty układ, odstęp `--space-md` (10px), padding `--tile-padding-dense` (16px), rzędy w połówkach i pasek usług o wysokości półrzędu. Zachowuje `fill` i dotychczasowe rozmiary; niżej scroll jest dozwolony. Zmiana Dev Logu nie zmienia prywatnych obszarów ani wspólnego zachowania `BentoLayout`.
 - **Weryfikacja bento na buildzie:** 1280×720, 1440×900, szerokość 800px i 390px; bez nakładania, ucinania treści i poziomego overflow. Na telefonie nigdy jeden tor siatki.
 

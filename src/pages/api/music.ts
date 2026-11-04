@@ -31,7 +31,8 @@ export const GET: APIRoute = async () => {
 			cached('lastfm:top', 60 * 60_000, fetchTopArtists),
 		]);
 		/* The footer's "updated … ago" follows the track, which changes most often. */
-		return liveJson({ track: track.value, topArtists: top.value, updatedAt: track.updatedAt }, 30);
+		const profileUrl = `https://www.last.fm/user/${encodeURIComponent(user)}`;
+		return liveJson({ track: track.value, topArtists: top.value, profileUrl, updatedAt: track.updatedAt }, 30);
 	} catch (error) {
 		return unavailable(error);
 	}

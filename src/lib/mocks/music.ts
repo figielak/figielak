@@ -26,6 +26,8 @@ export type Music = Live<{
 		previewUrl?: string;
 	};
 	topArtists: { name: string; plays: number }[];
+	/** Public profile, from LASTFM_USER on the server. */
+	profileUrl?: string;
 }>;
 
 export const MUSIC_PLACEHOLDER: NonNullable<Music['data']> = {
@@ -55,6 +57,7 @@ export function mockMusic(state: LiveState = 'ok'): Music {
 				{ name: 'Daft Punk', plays: 41 },
 				{ name: 'Taco Hemingway', plays: 27 },
 			],
+			profileUrl: 'https://www.last.fm/user/example',
 			updatedAt: mockUpdatedAt(state),
 		},
 	};

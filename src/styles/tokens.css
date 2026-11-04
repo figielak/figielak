@@ -20,6 +20,9 @@
 	   opaque, so text scrolling under it never competes with the links. */
 	--nav-glass: rgb(14 14 16 / 0.9);
 	--surface-glass-hover: rgb(28 28 31 / 0.62);
+	/* Small popover over the page (Last.fm in the Dev Log footer). */
+	--surface-popover: #19191c;
+	--border-popover: #34343a;
 
 	/* Borders */
 	--border: rgb(255 255 255 / 0.08);
@@ -135,6 +138,7 @@
 	/* Tick circle beside a goal step. */
 	--size-goal-mark: 16px;
 	--size-teaser: 44px;
+	--size-popover: 250px;
 	--size-book-cover: 72px;
 	--size-book-cover-small: 48px;
 	--featured-shot-min: 160px;
@@ -201,6 +205,8 @@
 	--z-terminal: 100;
 	/* Phone navigation pinned to the top: above the page, under the terminal. */
 	--z-nav: 50;
+	/* Footer popover: above the tiles, under the navigation and the terminal. */
+	--z-popover: 40;
 	--terminal-height: 45vh;
 	--terminal-height-mobile: 70dvh;
 	--terminal-max-height: 640px;

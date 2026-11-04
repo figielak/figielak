@@ -1,0 +1,349 @@
+---
+import Icon from './Icon.astro';
+import LiveBody from './LiveBody.astro';
+import LiveDot from './LiveDot.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n';
+
+/**
+ * Small Last.fm entry in the Dev Log footer (docs/koncept.md §3.4): a trigger
+ * and a popover above it with the current or last scrobble. Last.fm reports
+ * scrobbles only, so there is no player and no progress. Opens on hover, focus
+ * or click; a click keeps it open until a second click, Escape or a click
+ * elsewhere.
+ */
+interface Props {
+	endpoint: string;
+}
+
+const { endpoint } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<div
+	class="lastfm"
+	data-endpoint={endpoint}
+	data-now={t('music.footer.now')}
+	data-last={t('music.footer.last')}
+	data-unavailable={t('music.unavailable')}
+>
+	<button
+		type="button"
+		class="switch-link lastfm-trigger"
+		aria-expanded="false"
+		aria-controls="lastfm-popover"
+	>
+		<span class="lastfm-note"><Icon name="music" size={12} /></span>
+		Last.fm
+		{/* The accent here means "scrobbling now", at the owner's request (docs/design.md §2). */}
+		<span class="lastfm-dot" hidden><LiveDot state="down" pulse /></span>
+	</button>
+
+	<div id="lastfm-popover" class="lastfm-popover" role="group" aria-label="Last.fm" hidden>
+		<LiveBody state="loading" errorText={t('music.unavailable')}>
+			<span class="lastfm-status">{t('music.footer.last')}</span>
+			<div class="lastfm-track">
+				<span class="lastfm-art" data-skeleton aria-hidden="true">
+					<span class="lastfm-fallback"><Icon name="music" size={16} /></span>
+					<img alt="" hidden />
+				</span>
+				<div class="lastfm-text">
+					<span class="lastfm-title" data-skeleton>—</span>
+					<span class="lastfm-artist" data-skeleton>—</span>
+				</div>
+			</div>
+		</LiveBody>
+		<a class="lastfm-profile" target="_blank" rel="noopener noreferrer">
+			{t('music.footer.profile')} <span aria-hidden="true">↗</span>
+		</a>
+		<button type="button" class="lastfm-close" aria-label={t('music.footer.close')}>
+			<Icon name="x" size={14} />
+		</button>
+	</div>
+</div>
+
+<script>
+	import { setText, watchLive } from '../../scripts/live';
+	import type { Music } from '../../lib/mocks/music';
+
+	type MusicData = Omit<NonNullable<Music['data']>, 'updatedAt'>;
+
+	/* Lets the pointer cross the gap between the trigger and the popover. */
+	const CLOSE_DELAY_MS = 200;
+
+	for (const root of document.querySelectorAll<HTMLElement>('.lastfm[data-endpoint]')) {
+		const trigger = root.querySelector<HTMLButtonElement>('.lastfm-trigger');
+		const popover = root.querySelector<HTMLElement>('.lastfm-popover');
+		const body = root.querySelector<HTMLElement>('.live-body');
+		if (!trigger || !popover) continue;
+
+		let pinned = false;
+		let closeTimer: number | undefined;
+		let refocusing = false;
+
+		const setOpen = (open: boolean) => {
+			clearTimeout(closeTimer);
+			popover.hidden = !open;
+			trigger.setAttribute('aria-expanded', String(open));
+			if (!open) pinned = false;
+		};
+
+		trigger.addEventListener('click', (event) => {
+			/* A keyboard press (detail 0) on a popover opened by focus closes it;
+			   a mouse click on one opened by hover keeps it open. */
+			if (!popover.hidden && (pinned || event.detail === 0)) return setOpen(false);
+			setOpen(true);
+			pinned = true;
+		});
+
+		/* Touch fires pointer events too, so only a mouse opens on hover. */
+		root.addEventListener('pointerenter', (event) => {
+			if (event.pointerType !== 'mouse') return;
+			clearTimeout(closeTimer);
+			setOpen(true);
+		});
+		root.addEventListener('pointerleave', (event) => {
+			if (event.pointerType !== 'mouse' || pinned || root.querySelector(':focus-visible')) return;
+			closeTimer = window.setTimeout(() => setOpen(false), CLOSE_DELAY_MS);
+		});
+
+		root.addEventListener('focusin', (event) => {
+			if (!refocusing && (event.target as Element).matches(':focus-visible')) setOpen(true);
+		});
+		root.addEventListener('focusout', (event) => {
+			const next = event.relatedTarget;
+			if (next instanceof Node && !root.contains(next)) setOpen(false);
+		});
+
+		const closeToTrigger = () => {
+			setOpen(false);
+			refocusing = true;
+			trigger.focus();
+			refocusing = false;
+		};
+		root.querySelector('.lastfm-close')?.addEventListener('click', closeToTrigger);
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !popover.hidden) closeToTrigger();
+		});
+		document.addEventListener('pointerdown', (event) => {
+			if (!popover.hidden && !root.contains(event.target as Node)) setOpen(false);
+		});
+
+		const { now = '', last = '', unavailable = '' } = root.dataset;
+		let nowPlaying = false;
+		/* A scrobble that went stale is history, even if it was playing when it came. */
+		const refreshStatus = () => {
+			const live = body?.dataset.live;
+			const playing = live === 'ok' && nowPlaying;
+			const status = playing ? now : last;
+			setText(root.querySelector('.lastfm-status'), status);
+			root.querySelector<HTMLElement>('.lastfm-dot')!.hidden = !playing;
+			if (live === 'loading') trigger.removeAttribute('aria-label');
+			else trigger.setAttribute('aria-label', `Last.fm: ${live === 'error' ? unavailable : status}`);
+		};
+		/* Freshness can change after a failed poll, without another payload. */
+		if (body) new MutationObserver(refreshStatus).observe(body, { attributes: true, attributeFilter: ['data-live'] });
+
+		watchLive<MusicData>(root, ({ track, profileUrl }) => {
+			const cover = root.querySelector<HTMLImageElement>('.lastfm-art img');
+			if (cover) {
+				if (track.coverUrl && cover.getAttribute('src') !== track.coverUrl) cover.src = track.coverUrl;
+				cover.hidden = !track.coverUrl;
+			}
+			for (const [selector, text] of [['.lastfm-title', track.title], ['.lastfm-artist', track.artist]]) {
+				const el = root.querySelector(selector);
+				setText(el, text);
+				el?.setAttribute('title', text);
+			}
+			if (profileUrl) root.querySelector('.lastfm-profile')?.setAttribute('href', profileUrl);
+			nowPlaying = track.nowPlaying;
+			refreshStatus();
+		}, 30_000);
+	}
+</script>
+
+<style>
+	.lastfm {
+		position: relative;
+		display: inline-flex;
+	}
+
+	/* Taller hit area, without moving the line. */
+	.lastfm-trigger {
+		margin-block: calc(-1 * var(--space-xs));
+		padding: var(--space-xs) 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.lastfm .lastfm-trigger:hover,
+	.lastfm .lastfm-trigger[aria-expanded='true'] {
+		color: var(--text);
+	}
+
+	.lastfm-note {
+		display: inline-flex;
+		color: var(--accent);
+	}
+
+	.lastfm-dot {
+		display: inline-flex;
+	}
+
+	.lastfm-dot[hidden] {
+		display: none;
+	}
+
+	.lastfm-popover {
+		position: absolute;
+		right: 0;
+		bottom: calc(100% + var(--space-md));
+		z-index: var(--z-popover);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-md);
+		width: var(--size-popover);
+		padding: var(--space-lg);
+		border: 1px solid var(--border-popover);
+		border-radius: var(--radius-inset);
+		background: var(--surface-popover);
+		box-shadow: var(--shadow-tile);
+		animation: lastfm-in var(--duration-hover) var(--ease-out);
+	}
+
+	.lastfm-popover[hidden] {
+		display: none;
+	}
+
+	@keyframes lastfm-in {
+		from {
+			opacity: 0;
+			transform: translateY(var(--space-2xs));
+		}
+	}
+
+	.lastfm-status {
+		font-family: var(--font-mono);
+		font-size: var(--size-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+
+	.lastfm-track {
+		display: flex;
+		align-items: center;
+		gap: var(--space-md);
+		min-width: 0;
+	}
+
+	.lastfm-art {
+		position: relative;
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: var(--size-book-cover-small);
+		height: var(--size-book-cover-small);
+		border-radius: var(--radius-bar);
+		background: var(--surface-inset);
+		color: var(--text-muted);
+		overflow: hidden;
+	}
+
+	.lastfm-art img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.lastfm-art img[hidden] {
+		display: none;
+	}
+
+	.lastfm-text {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3xs);
+		min-width: 0;
+		flex: 1;
+	}
+
+	.lastfm-title,
+	.lastfm-artist {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.lastfm-title {
+		font-size: var(--size-body);
+		font-weight: 500;
+		color: var(--text);
+	}
+
+	.lastfm-artist {
+		font-size: var(--size-small);
+		color: var(--text-muted);
+	}
+
+	.lastfm-profile {
+		align-self: flex-end;
+		font-size: var(--size-small);
+		color: var(--text-muted);
+		text-decoration: none;
+		transition: color var(--duration-hover) var(--ease-out);
+	}
+
+	.lastfm-profile:hover {
+		color: var(--text);
+	}
+
+	/* No URL yet (loading, or the API never answered): keep the row, drop the link. */
+	.lastfm-profile:not([href]) {
+		visibility: hidden;
+	}
+
+	/* A mouse leaves and a keyboard has Escape; a finger gets a button too. */
+	.lastfm-close {
+		display: none;
+		position: absolute;
+		top: var(--space-2xs);
+		right: var(--space-2xs);
+		place-items: center;
+		width: var(--size-nav-control);
+		height: var(--size-nav-control);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: var(--text-muted);
+		cursor: pointer;
+	}
+
+	@media (hover: none) {
+		.lastfm-close {
+			display: inline-grid;
+		}
+	}
+
+	/* Phones: anchored to the footer's right edge, so it stays on screen
+	   wherever the trigger sits in the row. */
+	@media (max-width: 639px) {
+		.lastfm {
+			position: static;
+		}
+
+		.lastfm-popover {
+			max-width: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.lastfm-popover {
+			animation: none;
+		}
+	}
+</style>
