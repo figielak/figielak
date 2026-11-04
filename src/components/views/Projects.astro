@@ -289,9 +289,12 @@ const externalAttrs = (external: boolean) => (external ? { target: '_blank', rel
 	}
 
 	/* Rows share the Experience grid (DossierSection), plus the cover as a
-	   thumbnail and a column of link icons. */
+	   thumbnail and a column of link icons, always wide enough for two so the
+	   thumbnails line up across rows. */
 	.projects :global(.project-row) {
-		grid-template-columns: var(--dossier-period-width) minmax(0, 1fr) auto auto;
+		grid-template-columns:
+			var(--dossier-period-width) minmax(0, 1fr) auto
+			calc(2 * var(--size-nav-control) + var(--space-2xs));
 		column-gap: var(--space-lg);
 		align-items: start;
 		scroll-margin-top: var(--grid-gap);
@@ -306,9 +309,19 @@ const externalAttrs = (external: boolean) => (external ? { target: '_blank', rel
 		aspect-ratio: 16 / 10;
 		object-fit: contain;
 		object-position: top left;
-		border: 1px solid var(--border);
+		border: 1px solid var(--border-hover);
 		border-radius: var(--radius-inset);
-		background: var(--surface-inset);
+		background: var(--bg);
+		transition: transform var(--duration-hover) var(--ease-out);
+	}
+
+	.projects :global(.project-row:hover .row-thumb) {
+		transform: scale(1.03);
+	}
+
+	/* Tighter than the Experience rows: the row padding already adds air. */
+	.projects :global(.rows:has(.row-note)) {
+		gap: var(--space-2xl);
 	}
 
 	/* On phones the year goes above the title, so the sentence gets the full width. */
@@ -391,7 +404,8 @@ const externalAttrs = (external: boolean) => (external ? { target: '_blank', rel
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.projects :global(.project-row:hover) .row-chevron {
+		.projects :global(.project-row:hover) .row-chevron,
+		.projects :global(.project-row:hover .row-thumb) {
 			transform: none;
 		}
 	}
@@ -408,6 +422,7 @@ const externalAttrs = (external: boolean) => (external ? { target: '_blank', rel
 		position: relative;
 		z-index: 1;
 		display: inline-flex;
+		justify-content: flex-end;
 		gap: var(--space-2xs);
 	}
 
