@@ -1,0 +1,32 @@
+---
+title: Telos
+year: 2026
+ongoing: true
+summary:
+  pl: 'Plugin do Claude Code, który rozbija zadanie na plan, testy, implementację i weryfikację, a pamięć projektu trzyma w repo — kontekst nie ginie między sesjami.'
+  en: 'A Claude Code plugin that breaks a request into a plan, tests, implementation and verification, with project memory in the repo — context survives between sessions.'
+tags: [Claude Code, Node.js, JavaScript]
+links:
+  repo: https://github.com/figielak/telos
+cover: ../../assets/projects/telos/landing.webp
+description:
+  pl: |
+    Praca z agentem kodującym ma dwa typowe problemy: kontekst znika wraz z sesją, a zmiany rozjeżdżają się poza ustalony zakres. Telos prowadzi ją przez stały cykl: plan, testy, implementacja, weryfikacja. Zadania mają jawny zakres, a każde kończy się sprawdzeniem i jednym commitem.
+
+    Pamięć projektu to zwykłe pliki w katalogu .telos/, wersjonowane razem z kodem: zasady, mapa repozytorium, bieżący stan, plan faz i historia decyzji. Agent czyta tylko to, czego potrzebuje dany krok, więc oszczędza tokeny.
+
+    Są trzy profile: minimal, standard i deep. Deep dodaje agentów do researchu i code review oraz dowody RED/GREEN dla zadań krytycznych. Projekt jest we wczesnej fazie (pre-alpha), a ta strona powstaje z jego użyciem.
+  en: |
+    Working with a coding agent has two common problems: context disappears with the session, and changes drift outside the agreed scope. Telos runs the work through a fixed cycle: plan, tests, implementation, verification. Tasks have an explicit scope, and each one ends with a check and a single commit.
+
+    Project memory is plain files in a .telos/ directory, versioned with the code: rules, a repository map, the current state, the phase plan and the decision history. The agent reads only what a given step needs, which saves tokens.
+
+    There are three profiles: minimal, standard and deep. Deep adds research and code review agents, plus RED/GREEN evidence for critical tasks. The project is at an early stage (pre-alpha), and this site is built with it.
+featured: true
+order: 1
+features:
+  - { icon: terminal, pl: 'plan, testy, implementacja, weryfikacja', en: 'plan, tests, implementation, verification' }
+  - { icon: notebook, pl: 'pamięć projektu w repo', en: 'project memory in the repo' }
+  - { icon: shield, pl: 'zmiany w ustalonym zakresie', en: 'changes within the agreed scope' }
+  - { icon: bolt, pl: 'oszczędność tokenów', en: 'token-economical' }
+---
