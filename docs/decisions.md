@@ -30,6 +30,7 @@
 | 2026-09-26 | Rezerwacja korepetycji: Cal.com | koncept.md §3.3 |
 | 2026-09-27 | Publicznie nazwy aplikacji homelaba z ich stanem (bez adresów i czasów odpowiedzi) | nazwy i tak są publiczne na schemacie Homelaba, a stan nie zdradza obecności (security.md) |
 | 2026-10-31 | Dev Log czytelniej: płaskie karty bez poświaty, jedna paleta wykresów (akcent zamiast zieleni GitHuba i kolorów Linguist), kropki tylko przy problemie, jedno „zaktualizowano”, GitHub na całą szerokość, w „Nad czym pracuję” zadanie w toku i ostatni commit zamiast opisu projektu | szkło nad poświatą obniżało kontrast, pięć palet i powtórzony opis z `/projects` dawały szum; zajawka na wizytówce czytała się lepiej (koncept.md §3.4, design.md §2–4) |
+| 2026-11-04 | Dev Log: GitHub jako niski pas ze statystykami (kontrybucje, repozytoria, streak) i trzema ostatnimi repozytoriami, słupki dzienne w WakaTime, statyczne wskaźniki Homelabu, blok „Aktualny etap”; przy błędzie API karty GitHub i WakaTime oraz sekcja commitu zwijają się do statusu (wyjątek od stałego rozmiaru) | strona ma być mniejsza i bardziej informacyjna niż puste prostokąty; koncept.md §3.4, design.md §4 i §6 |
 | 2026-11-04 | Muzyka z siatki Dev Logu do stopki: „♫ LAST.FM” z popoverem, cztery karty zamiast pięciu, czerwona kropka przy scrobblowaniu | muzyka ma być małym dodatkiem, nie sekcją; kropka stoi obok czerwonej nuty i gaśnie, gdy nic nie gra; Last.fm podaje scrobble, więc bez odtwarzacza i paska postępu (koncept.md §3.4, design.md §2) |
 
 ---

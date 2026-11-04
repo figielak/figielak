@@ -9,7 +9,7 @@ Wizytówka, projekty, korepetycje i dashboard z danymi na żywo; PL/EN.
 ## Rules
 - Repo jest publiczne: bez danych osobowych, hostów, IP i sekretów (wyjątek: CV w `cv/`).
 - Kolory, promienie i odstępy tylko z tokenów w `src/styles/tokens.css`.
-- Kafle z danymi na żywo: najpierw mock, 4 stany, stały rozmiar.
+- Kafle z danymi na żywo: najpierw mock, 4 stany, stały rozmiar. Wyjątek: w publicznym Dev Logu przy błędzie API karty GitHub i WakaTime oraz sekcja commitu mogą się zwinąć do małego statusu (docs/design.md §4).
 - Mobile w widokach bento: 2 kolumny; wyjątek to dossier (wizytówka, korepetycje).
 - Teksty UI przez i18n; prefers-reduced-motion i kontrast AA.
 - Prywatne trasy i `/api/private/*`: `ownerGate` i `prerender = false`.

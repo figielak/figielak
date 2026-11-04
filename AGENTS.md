@@ -18,7 +18,7 @@ rehype-mermaid, Typst (CV). Hosting: Google Cloud Run za Cloudflare
 - Kolory, promienie i odstępy interfejsu tylko z tokenów (src/styles/tokens.css). Nigdy hex/rgb w stylach komponentów.
 - Kolorowa treść (prawdziwe loga, okładki, zdjęcia, grafiki) jest dozwolona, nie wymagana — kolor niesie sam asset (docs/design.md §1).
 - Każdy kafel to osobny komponent w src/components/tiles/, zbudowany na `<Tile>`.
-- Kafle z danymi na żywo: najpierw mock, zawsze 4 stany (ładowanie, OK, nieaktualne, błąd), stały rozmiar.
+- Kafle z danymi na żywo: najpierw mock, zawsze 4 stany (ładowanie, OK, nieaktualne, błąd), stały rozmiar. Wyjątek: w publicznym Dev Logu przy błędzie API karty GitHub i WakaTime oraz sekcja commitu mogą się zwinąć do małego statusu (docs/design.md §4).
 - **Repo jest publiczne.** Żadnych danych osobowych (poza e-mailem i telefonem w źródłach CV w `cv/` — decyzja właściciela), nazw hostów/domen homelabu, IP ani sekretów w kodzie, dokumentacji, commitach i ich wiadomościach. Wartości do builda idą przez `.env` / GitHub Secrets (`.env.example`), sekrety serwera przez Secret Manager. Przed każdym commitem sprawdź diff (docs/security.md).
 - Mobile: w widokach bento siatka 2 kolumny, nigdy jedna kolumna. Wizytówka i korepetycje są wyjątkiem (układ dossier, patrz docs/koncept.md 3.1 i 3.3).
 - Kod i nazwy po angielsku, teksty UI przez i18n (PL/EN).

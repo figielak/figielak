@@ -2,7 +2,7 @@
 id: 02-01
 title: Update the Dev Log contract for the refreshed cards
 type: doc
-status: approved    # draft | approved | in-progress | done | blocked | reverted
+status: done        # draft | approved | in-progress | done | blocked | reverted
 critical: false
 effort: normal      # normal | hard
 depends: []
@@ -42,10 +42,14 @@ Record the owner's decisions for the refreshed Dev Log cards before any code cha
 - docs/decisions.md: add a 2026-11-04 row with the decision and the reason (a smaller, more informative page).
 
 ## Acceptance
-- [ ] `npm run build` → exit 0
-- [ ] koncept.md and design.md no longer ban the GitHub stats and WakaTime daily bars, and they describe the error-only exception.
-- [ ] decisions.md has a dated row for this change.
+- [x] `npm run build` → exit 0
+- [x] koncept.md and design.md no longer ban the GitHub stats and WakaTime daily bars, and they describe the error-only exception.
+- [x] decisions.md has a dated row for this change.
 
 ## Result
+Rewrote the build, waka, github and experiment rows in koncept.md §3.4 and the grid, palette, fixed-size and state rules in design.md §4 and §6. The error-only shrink exception is in CLAUDE.md (via AGENTS.md) and PROJECT.md; decisions.md has a 2026-11-04 row.
+GitHub stats (contributions, repositories, streak) and WakaTime daily bars are now allowed; hourly data stays out.
+accept: build PASS, two doc items checked by hand.
+Deviations: AGENTS.md — CLAUDE.md is a symlink to it, so the CLAUDE.md edit lands there
 <!-- filled by do: 3–5 lines (audit: ≤ 10, findings + proposed follow-ups)
      last line always: "Deviations: none" or "Deviations: path — why" -->
