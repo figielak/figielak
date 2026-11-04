@@ -2,7 +2,7 @@
 id: 02-02
 title: Add recent repositories to the GitHub data
 type: code
-status: approved    # draft | approved | in-progress | done | blocked | reverted
+status: done        # draft | approved | in-progress | done | blocked | reverted
 critical: false
 effort: normal      # normal | hard
 depends: ["02-01"]
@@ -43,10 +43,14 @@ Extend the GitHub data with the three most recently pushed public repositories, 
 - Run the temporary assertions and the build.
 
 ## Acceptance
-- [ ] all listed tests pass
-- [ ] `npm run build` → exit 0
-- [ ] In dev without a token, /api/github serves the mock with recentRepos and every earlier field unchanged.
+- [x] all listed tests pass
+- [x] `npm run build` → exit 0
+- [x] In dev without a token, /api/github serves the mock with recentRepos and every earlier field unchanged.
 
 ## Result
+Added additive recentRepos (name, url, language, pushedAt; up to three, newest push first) to the Github type, placeholder, mock and the GraphQL query, through the exported pure toRecentRepos helper.
+Tests: 5 temporary native assertions (esbuild-bundled, outside the work tree), RED on the missing helper, then green. Build exit 0.
+Dev mock serves recentRepos via mockGithub().data; earlier fields untouched, terminal gh command still reads the same fields.
+Deviations: none
 <!-- filled by do: 3–5 lines (audit: ≤ 10, findings + proposed follow-ups)
      last line always: "Deviations: none" or "Deviations: path — why" -->

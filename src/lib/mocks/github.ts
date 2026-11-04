@@ -13,6 +13,8 @@ export type Github = Live<{
 	contributions: number;
 	streakDays: number;
 	repos: number;
+	/** Most recently pushed public repositories, newest first (up to three). */
+	recentRepos: { name: string; url: string; language: string | null; pushedAt: string }[];
 	/** Latest commit of the current work's repository (Dev Log); null when GitHub has none. */
 	lastCommit: { message: string; date: string; url: string } | null;
 }>;
@@ -28,6 +30,7 @@ export const GITHUB_PLACEHOLDER: NonNullable<Github['data']> = {
 	contributions: 0,
 	streakDays: 0,
 	repos: 0,
+	recentRepos: [],
 	lastCommit: null,
 	updatedAt: new Date(0),
 };
@@ -61,6 +64,11 @@ export function mockGithub(state: LiveState = 'ok'): Github {
 			contributions: 847,
 			streakDays: 12,
 			repos: 18,
+			recentRepos: [
+				{ name: 'telos', url: 'https://github.com/figielak/telos', language: 'JavaScript', pushedAt: new Date(Date.now() - 5 * 60 * 60_000).toISOString() },
+				{ name: 'homelab', url: 'https://github.com/figielak/homelab', language: 'Shell', pushedAt: new Date(Date.now() - 3 * 86_400_000).toISOString() },
+				{ name: 'figielak.dev', url: 'https://github.com/figielak/figielak.dev', language: 'Astro', pushedAt: new Date(Date.now() - 9 * 86_400_000).toISOString() },
+			],
 			lastCommit: {
 				message: 'feat(06-01): add read-only telos budget size report',
 				date: new Date(Date.now() - 5 * 60 * 60_000).toISOString(),

@@ -20,7 +20,10 @@ const QUERY = `query ($login: String!, $repo: String!) {
 				weeks { contributionDays { date weekday contributionCount contributionLevel } }
 			}
 		}
-		repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) { totalCount }
+		repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, first: 3, orderBy: { field: PUSHED_AT, direction: DESC }) {
+			totalCount
+			nodes { name url pushedAt primaryLanguage { name } }
+		}
 	}
 }`;
 
@@ -29,6 +32,13 @@ interface Day {
 	weekday: number;
 	contributionCount: number;
 	contributionLevel: 'NONE' | 'FIRST_QUARTILE' | 'SECOND_QUARTILE' | 'THIRD_QUARTILE' | 'FOURTH_QUARTILE';
+}
+
+interface RepoNode {
+	name: string;
+	url: string;
+	pushedAt: string;
+	primaryLanguage: { name: string } | null;
 }
 
 interface Response {
@@ -40,7 +50,7 @@ interface Response {
 			contributionsCollection: {
 				contributionCalendar: { totalContributions: number; weeks: { contributionDays: Day[] }[] };
 			};
-			repositories: { totalCount: number };
+			repositories: { totalCount: number; nodes: RepoNode[] | null };
 		} | null;
 	};
 	errors?: { message: string }[];
@@ -79,6 +89,16 @@ function toWeeks(weeks: { contributionDays: Day[] }[]): ContributionLevel[][] {
 	return full;
 }
 
+/** The three most recently pushed repositories, as the Dev Log shows them. */
+export function toRecentRepos(nodes: RepoNode[] | null | undefined): GithubData['recentRepos'] {
+	return (nodes ?? []).slice(0, 3).map((n) => ({
+		name: n.name,
+		url: n.url,
+		language: n.primaryLanguage?.name ?? null,
+		pushedAt: n.pushedAt,
+	}));
+}
+
 /** `repo` is the current work's repository (src/lib/dev-log.ts); its latest commit goes to the Dev Log. */
 export async function fetchGithub(login: string, repo: string): Promise<GithubData> {
 	const response = await fetch('https://api.github.com/graphql', {
@@ -104,6 +124,7 @@ export async function fetchGithub(login: string, repo: string): Promise<GithubDa
 		contributions: calendar.totalContributions,
 		streakDays: streak(calendar.weeks.flatMap((week) => week.contributionDays)),
 		repos: user.repositories.totalCount,
+		recentRepos: toRecentRepos(user.repositories.nodes),
 		lastCommit: commit ? { message: commit.messageHeadline, date: commit.committedDate, url: commit.url } : null,
 	};
 }
