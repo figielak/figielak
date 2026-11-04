@@ -1,0 +1,36 @@
+---
+title: Kwadrans
+year: 2026
+ongoing: true
+summary:
+  pl: 'Gry multiplayer w przeglądarce do grania ze znajomymi, bez kont i instalacji: kod pokoju, każdy na swoim telefonie — gry planszowe, 30 mini-gier i tryb turnieju.'
+  en: 'Browser multiplayer games to play with friends, with no accounts or installs: a room code, everyone on their own phone — board games, 30 mini-games and a tournament mode.'
+tags: [TypeScript, React, Colyseus, SQLite]
+links:
+  repo: https://github.com/figielak/kwadrans
+  demo: https://games.figielak.dev
+cover: ../../assets/projects/kwadrans/home.webp
+gallery:
+  - image: ../../assets/projects/kwadrans/mini-games.webp
+    caption: { pl: 'Lista mini-gier pogrupowanych według umiejętności', en: 'The list of mini-games, grouped by skill' }
+description:
+  pl: |
+    Wystarczy wpisać nick i czteroznakowy kod pokoju. W pokoju gra do 6 osób, a kto nie ma miejsca przy stole, może oglądać. Do wyboru są m.in. Statki, Gomoku, Chińczyk, Memory, Państwa-miasta i Kampus Tour, gra planszowa o kupowaniu pól w realiach Politechniki Rzeszowskiej i Rzeszowa. Można też grać samemu: jest wyzwanie dnia, wspólne dla wszystkich, i rekordy w każdej mini-grze.
+
+    Jedynym źródłem prawdy jest serwer Colyseus w Node. Klient wysyła tylko intencje przez WebSocket, a serwer je waliduje, losuje i rozsyła każdemu graczowi jego własny widok stanu, więc ukrytych informacji, takich jak plansza przeciwnika, nie da się podejrzeć. Każda gra to moduł z czystych funkcji w TypeScripcie, niezależny od sieci i interfejsu.
+
+    Stan partii żyje na serwerze, więc gra znosi słabe Wi-Fi: klient sam łączy się ponownie, a po odświeżeniu strony wraca się do partii. Strona działa jako PWA i ma tryb cichy: ciemny motyw, bez dźwięku, wibracje zamiast powiadomień.
+  en: |
+    All it takes is a nickname and a four-character room code. Up to 6 people play in a room, and anyone without a seat can watch. The games include Battleships, Gomoku, Ludo, Memory, a Scattergories-style word game and Kampus Tour, a property-buying board game set around Rzeszów University of Technology and the city. You can also play alone: there is a daily challenge, the same for everyone, and records in every mini-game.
+
+    A Colyseus server on Node is the single source of truth. The client only sends intents over WebSocket; the server validates them, rolls the dice and sends each player their own view of the state, so hidden information such as an opponent's board cannot be peeked at. Each game is a module of pure TypeScript functions, independent of the network and the UI.
+
+    Match state lives on the server, so the game copes with weak Wi-Fi: the client reconnects on its own, and a page refresh returns you to the match. The site works as a PWA and has a quiet mode: dark theme, no sound, vibration instead of notifications.
+featured: true
+order: 3
+features:
+  - { icon: phone, pl: 'kod pokoju, każdy na swoim telefonie', en: 'a room code, everyone on their own phone' }
+  - { icon: bolt, pl: '30 mini-gier i tryb turnieju', en: '30 mini-games and a tournament mode' }
+  - { icon: server, pl: 'serwer jako jedyne źródło prawdy', en: 'the server as the single source of truth' }
+  - { icon: shield, pl: 'ukryte informacje zostają ukryte', en: 'hidden information stays hidden' }
+---
