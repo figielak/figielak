@@ -4,8 +4,8 @@ import { z } from 'astro/zod';
 
 /**
  * Projects (docs/koncept.md §3.2): one MDX file per project. The frontmatter feeds
- * the /projects list, the featured strip on the home page, the featured tile on
- * the dashboard and each project's detail page (/projects/<slug>, PL and EN);
+ * the /projects list, the featured strip on the home page and each project's
+ * detail page (/projects/<slug>, PL and EN);
  * the body, when there is one, is the case study (Polish) on that page.
  */
 const localized = z.object({ pl: z.string(), en: z.string() });
@@ -34,7 +34,7 @@ const projects = defineCollection({
 			description: localized.optional(),
 			/** Screenshots after the cover in the detail page's gallery. */
 			gallery: z.array(z.object({ image: image(), caption: localized })).default([]),
-			/** Featured projects lead /projects and fill the home and dashboard strips. */
+			/** Featured projects lead /projects and fill the strip on the home page. */
 			featured: z.boolean().default(false),
 			/** Lower comes first. */
 			order: z.number().int(),

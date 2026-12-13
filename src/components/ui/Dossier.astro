@@ -1,20 +1,13 @@
 ---
 /**
  * Two-column dossier: a pinned identity card on the left, a stream of
- * sections on the right. Used by the views that step outside the bento grid
- * on purpose — home and tutoring (docs/koncept.md §3.1, §3.3).
+ * sections on the right — the home page (docs/koncept.md §3.1).
  *
  * Below 1024px the columns stack and the card stops being sticky.
  */
-interface Props {
-	/** More air between sections, for calmer, less dense views. */
-	relaxed?: boolean;
-}
-
-const { relaxed = false } = Astro.props;
 ---
 
-<div class="dossier" data-relaxed={relaxed ? '' : undefined}>
+<div class="dossier">
 	<div class="dossier-profile"><slot name="profile" /></div>
 	<div class="dossier-stream"><slot /></div>
 </div>
@@ -43,10 +36,6 @@ const { relaxed = false } = Astro.props;
 	   midway between sections. */
 	.dossier {
 		--dossier-section-gap: var(--grid-gap);
-	}
-
-	.dossier[data-relaxed] {
-		--dossier-section-gap: var(--space-3xl);
 	}
 
 	@media (max-width: 1023px) {

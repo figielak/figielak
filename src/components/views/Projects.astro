@@ -14,8 +14,8 @@ const t = useTranslations(lang);
 /*
  * One featured project on top, the rest as rows like Experience on the home
  * page: year in mono on the left, title, one sentence, a few tags, links
- * and the cover as a thumbnail (docs/koncept.md §3.2). The name of each leads to its detail page. Not a bento grid — the dashboard is the one grid of
- * tiles, and a list reads well with two projects as with ten.
+ * and the cover as a thumbnail (docs/koncept.md §3.2). The name of each leads to its detail page.
+ * A list, not a grid of tiles: it reads well with two projects as with ten.
  */
 const projects = await getProjects();
 const lead = projects.find((project) => project.data.featured);

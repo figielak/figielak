@@ -30,20 +30,15 @@ export interface TerminalData {
 	lang: Lang;
 	/** The `term.*` strings of the page language. */
 	strings: Record<string, string>;
-	/** The page as a path in the terminal, e.g. `~/dashboard`. */
+	/** The page as a path in the terminal, e.g. `~/projekty`. */
 	cwd: string;
 	dirs: Dir[];
-	/** This page in each language; a Polish-only page has no `en`. */
+	/** This page in each language. */
 	langHrefs: Partial<Record<Lang, string>>;
 	/** Themes that exist so far (docs/design.md §7). */
 	themes: string[];
 	socials: { name: string; label: string; url: string }[];
 	projects: { name: string; title: string; href: string }[];
-}
-
-/** A `loading…` line, replaced once the data arrives or fails. */
-export interface Pending {
-	done(...lines: Printable[]): void;
 }
 
 export interface Context {
@@ -55,7 +50,6 @@ export interface Context {
 	history: string[];
 	t(key: string, vars?: Record<string, string | number>): string;
 	print(...lines: Printable[]): void;
-	loading(): Pending;
 	clear(): void;
 	close(): void;
 	navigate(href: string): void;
@@ -65,7 +59,7 @@ export interface Context {
 	takeover(run: (screen: HTMLElement, signal: AbortSignal) => Promise<void>): Promise<void>;
 }
 
-export type Group = 'basic' | 'about' | 'live' | 'nav';
+export type Group = 'basic' | 'about' | 'nav';
 
 /**
  * One command. Its description in `help` is the string `term.cmd.<name>`.

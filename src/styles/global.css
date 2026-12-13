@@ -122,23 +122,6 @@ body {
 	border-color: var(--accent-hover);
 }
 
-/* The main value of a Dev Log card: a name, a total or a track, one size and face for all. */
-.tile-value {
-	font-family: var(--font-mono);
-	font-size: var(--size-value);
-	font-weight: 700;
-	line-height: 1.15;
-	font-variant-numeric: tabular-nums;
-	overflow-wrap: anywhere;
-}
-
-/* In a one-column phone card the value steps down to the title size, so words stay whole. */
-@container (max-width: 260px) {
-	.tile-value {
-		font-size: var(--size-title);
-	}
-}
-
 /* Readable by screen readers only. */
 .visually-hidden {
 	position: absolute;
@@ -147,20 +130,6 @@ body {
 	overflow: hidden;
 	clip-path: inset(50%);
 	white-space: nowrap;
-}
-
-/* Loading placeholder in the shape of the final content (docs/architecture.md §3). */
-.skeleton {
-	display: block;
-	border-radius: var(--radius-inset);
-	background: var(--surface-inset);
-	animation: skeleton-pulse var(--duration-pulse) var(--ease-out) infinite;
-}
-
-@keyframes skeleton-pulse {
-	50% {
-		opacity: 0.5;
-	}
 }
 
 /* Tooltip for icon-only controls: `data-tip` names the control, on hover

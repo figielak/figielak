@@ -1,0 +1,6 @@
+# Removed views (docs/decisions.md, 2026-12-13): old links land on the home page.
+/dashboard / 301
+/dashboard/* / 301
+/en/dashboard /en/ 301
+/en/dashboard/* /en/ 301
+/maths / 301

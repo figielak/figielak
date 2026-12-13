@@ -1,6 +1,6 @@
 import type { Command, Group } from '../types';
 
-const GROUPS: Group[] = ['basic', 'about', 'live', 'nav'];
+const GROUPS: Group[] = ['basic', 'about', 'nav'];
 
 export default {
 	name: 'help',

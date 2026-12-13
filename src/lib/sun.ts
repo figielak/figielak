@@ -1,10 +1,9 @@
 /**
  * Sunrise and sunset from the sunrise equation (NOAA approximation), accurate
- * to about a minute — no API needed (docs/koncept.md §3.4). Runs at build time for
- * the first paint and again in the browser, so the times follow the real date.
+ * to about a minute — no API needed. Used by the terminal's `date` command.
  */
 
-/** Rzeszów, the city of the dashboard's local tiles. */
+/** Rzeszów: the place `date` gives sun times for. */
 export const SUN_PLACE = { lat: 50.0413, lon: 21.999 };
 
 const RAD = Math.PI / 180;

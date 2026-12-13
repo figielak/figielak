@@ -10,7 +10,6 @@ import {
 } from '../../i18n';
 import { discordUrl, githubUrl, instagramUrl, linkedinUrl } from '../../lib/contact';
 import { getProjects, projectHref } from '../../lib/projects';
-import { tutoringOpen } from '../../lib/tutoring';
 import type { TerminalData } from '../../scripts/terminal/types';
 
 /**
@@ -23,26 +22,17 @@ import type { TerminalData } from '../../scripts/terminal/types';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-/* Its own strings, plus the weather and air words `weather` shares with the tile. */
 const strings = Object.fromEntries(
 	(Object.keys(pl) as TranslationKey[])
-		.filter((key) => /^(term|weather|air)\./.test(key))
+		.filter((key) => key.startsWith('term.'))
 		.map((key) => [key, t(key)]),
 );
 
-/* /maths is Polish-only (docs/architecture.md §5), as in the navigation. */
-const polishOnly = ['/maths'];
 const pages = [
 	{ name: 'wizytowka', aliases: ['wizytówka', 'home'], path: '/' },
 	{ name: 'projekty', aliases: ['projects'], path: '/projects' },
-	{ name: 'dashboard', aliases: [], path: '/dashboard' },
-	/* No directory to go to while tutoring is closed (src/lib/tutoring.ts). */
-	...(tutoringOpen ? [{ name: 'korepetycje', aliases: ['maths'], path: '/maths' }] : []),
 ];
-const dirs = pages.map(({ path, ...dir }) => ({
-	...dir,
-	href: polishOnly.includes(path) ? path : localizePath(path, lang),
-}));
+const dirs = pages.map(({ path, ...dir }) => ({ ...dir, href: localizePath(path, lang) }));
 
 const current = stripLang(Astro.url.pathname).replace(/\/$/, '') || '/';
 const page = pages.find((p) => p.path !== '/' && (current === p.path || current.startsWith(`${p.path}/`)));
@@ -53,7 +43,7 @@ const data: TerminalData = {
 	strings,
 	cwd,
 	dirs,
-	langHrefs: polishOnly.includes(current) ? { pl: current } : { pl: current, en: localizePath(current, 'en') },
+	langHrefs: { pl: current, en: localizePath(current, 'en') },
 	themes: ['dark'],
 	socials: [
 		{ name: 'discord', label: 'Discord', url: discordUrl },
@@ -71,7 +61,7 @@ const data: TerminalData = {
 /* `<` escaped, so no string in the data can close the script tag. */
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 
-const chips = ['help', 'neofetch', 'np', 'weather', 'gh', 'ls', 'sudo'];
+const chips = ['help', 'whoami', 'neofetch', 'contact', 'ls', 'sudo'];
 ---
 
 <div class="term" data-terminal inert>

@@ -3,30 +3,26 @@ import Icon from './Icon.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n';
 
 /**
- * One-click copy of an e-mail address or phone number with a "Copied ✓"
+ * One-click copy of the e-mail address with a "Copied ✓"
  * confirmation (docs/koncept.md §3.1).
  *
  * The value never appears in the HTML: it ships base64-encoded and is
  * assembled in the browser, which keeps it away from simple scraping bots.
- * The same script also fills in every `a[data-mailto]`, `a[data-tel]` and
- * `a[data-whatsapp]` on the page, so those links stay hidden the same way.
+ * The same script also fills in every `a[data-mailto]` on the page, so those
+ * links stay hidden the same way.
  */
 interface Props {
-	/** Base64 of the value — `emailEncoded` / `phoneEncoded` from src/lib/contact.ts. */
+	/** Base64 of the value — `emailEncoded` from src/lib/contact.ts. */
 	encoded: string;
-	kind?: 'email' | 'phone';
 	/** Icon-only button with a tooltip, so a long value fits a narrow column. */
 	compact?: boolean;
 	class?: string;
 }
 
-const { encoded, kind = 'email', compact = false, class: className } = Astro.props;
+const { encoded, compact = false, class: className } = Astro.props;
 
 const t = useTranslations(getLangFromUrl(Astro.url));
-const labels = {
-	email: { action: t('contact.copyEmail'), hidden: t('contact.emailHidden') },
-	phone: { action: t('contact.copyPhone'), hidden: t('contact.phoneHidden') },
-}[kind];
+const labels = { action: t('contact.copyEmail'), hidden: t('contact.emailHidden') };
 ---
 
 <button
@@ -76,15 +72,6 @@ const labels = {
 
 	for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-mailto]')) {
 		link.href = `mailto:${decode(link.dataset.mailto!)}`;
-	}
-
-	/* tel: and wa.me want the bare number: digits, plus a leading + for tel:. */
-	for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-tel]')) {
-		link.href = `tel:${decode(link.dataset.tel!).replace(/[^\d+]/g, '')}`;
-	}
-
-	for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-whatsapp]')) {
-		link.href = `https://wa.me/${decode(link.dataset.whatsapp!).replace(/\D/g, '')}`;
 	}
 
 	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-value]')) {

@@ -3,12 +3,14 @@
 > Otwarte i podjęte decyzje z powodem. Treść zasad żyje w [koncept.md](koncept.md),
 > [design.md](design.md), [architecture.md](architecture.md) i [security.md](security.md);
 > tu zostaje to, **dlaczego** jest tak, a nie inaczej. Nowa decyzja to nowy wiersz z datą.
+> Wiersze sprzed 2026-12-13 o dashboardzie, korepetycjach, danych na żywo i Cloud Run są historyczne —
+> zastąpiły je decyzje z tego dnia.
 
 ---
 
 ## Otwarte
 
-- [ ] Framework wysp: na razie czysty TS w `<script>` wystarcza; Preact dopiero, gdy potrzebny stan
+- brak
 
 ---
 
@@ -16,7 +18,7 @@
 
 | Data | Decyzja | Powód / gdzie |
 |---|---|---|
-| 2026-09-25 | Domyślny język wizytówki: polski (`/`), angielski pod `/en/` | architecture.md §5 |
+| 2026-09-25 | Domyślny język wizytówki: polski (`/`), angielski pod `/en/` | architecture.md §3 |
 | 2026-09-25 | Mono: Geist Mono | design.md §3 |
 | 2026-09-25 | Miasto w kaflu pogody: Rzeszów | koncept.md §3.4 |
 | 2026-09-25 | Analityka: Cloudflare Web Analytics (nie Umami ani Plausible) | strona i tak stoi za proxy Cloudflare, beacon nie używa ciasteczek, dane czyta GraphQL API |
@@ -31,6 +33,9 @@
 | 2026-09-27 | Publicznie nazwy aplikacji homelaba z ich stanem (bez adresów i czasów odpowiedzi) | nazwy i tak są publiczne na schemacie Homelaba, a stan nie zdradza obecności (security.md) |
 | 2026-10-31 | Dev Log czytelniej: płaskie karty bez poświaty, jedna paleta wykresów (akcent zamiast zieleni GitHuba i kolorów Linguist), kropki tylko przy problemie, jedno „zaktualizowano”, GitHub na całą szerokość, w „Nad czym pracuję” zadanie w toku i ostatni commit zamiast opisu projektu | szkło nad poświatą obniżało kontrast, pięć palet i powtórzony opis z `/projects` dawały szum; zajawka na wizytówce czytała się lepiej (koncept.md §3.4, design.md §2–4) |
 | 2026-11-04 | Dev Log: GitHub jako niski pas ze statystykami (kontrybucje, repozytoria, streak) i trzema ostatnimi repozytoriami, słupki dzienne w WakaTime, statyczne wskaźniki Homelabu, blok „Aktualny etap”; przy błędzie API karty GitHub i WakaTime oraz sekcja commitu zwijają się do statusu (wyjątek od stałego rozmiaru) | strona ma być mniejsza i bardziej informacyjna niż puste prostokąty; koncept.md §3.4, design.md §4 i §6 |
+| 2026-12-13 | Minimalizm: usunięte dashboard (publiczny Dev Log i panel prywatny), korepetycje (`/maths`), zajawka Dev Logu na wizytówce, kafle i API danych na żywo oraz komendy terminala z danymi; stare adresy przekierowują 301 na stronę główną | strona ma pokazywać tylko to, co ważne dla rekrutera; mniej kodu i żadnego serwera do utrzymania (koncept.md §1) |
+| 2026-12-13 | E-mail kontaktowy wpisany w `src/lib/contact.ts`; bez `.env`, `.env.example` i sekretu `CONTACT_EMAIL` | adres i tak jest jawny w źródłach i PDF-ach CV, więc `.env` niczego nie chronił, a tylko komplikował build (security.md) |
+| 2026-12-13 | Hosting: Cloudflare Workers Static Assets zamiast Google Cloud Run; strona w pełni statyczna (`output: 'static'`) | skończyła się subskrypcja Google Cloud; domena i DNS już są w Cloudflare, więc nie trzeba ich przenosić (architecture.md §1, deploy.md) |
 | 2026-11-04 | Muzyka z siatki Dev Logu do stopki: „♫ LAST.FM” z popoverem, cztery karty zamiast pięciu, czerwona kropka przy scrobblowaniu | muzyka ma być małym dodatkiem, nie sekcją; kropka stoi obok czerwonej nuty i gaśnie, gdy nic nie gra; Last.fm podaje scrobble, więc bez odtwarzacza i paska postępu (koncept.md §3.4, design.md §2) |
 
 ---

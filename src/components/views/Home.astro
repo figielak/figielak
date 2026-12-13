@@ -5,7 +5,6 @@ import Dossier from '../ui/Dossier.astro';
 import DossierSection from '../ui/DossierSection.astro';
 import ProfileCard from '../ui/ProfileCard.astro';
 import type { Social } from '../ui/ProfileCard.astro';
-import DashboardTeaserTile from '../tiles/DashboardTeaserTile.astro';
 import FeaturedCarousel from '../ui/FeaturedCarousel.astro';
 import { getFeaturedProjects } from '../../lib/projects';
 import { emailEncoded, githubUrl, linkedinUrl } from '../../lib/contact';
@@ -94,7 +93,6 @@ const skills = [
 		status={t('home.status')}
 		bio={t('home.bio')}
 		socials={socials}
-		inlineSocials
 	>
 		<Fragment slot="actions">
 			<a class="button button-primary" data-mailto={emailEncoded}>{t('home.write')}</a>
@@ -171,13 +169,6 @@ const skills = [
 			}
 		</ul>
 	</DossierSection>
-
-	<DashboardTeaserTile
-		weather={{ state: 'loading' }}
-		music={{ state: 'loading' }}
-		weatherEndpoint="/api/weather"
-		musicEndpoint="/api/music"
-	/>
 </Dossier>
 
 <style>

@@ -6,7 +6,7 @@
  * Output and history live in sessionStorage, so they survive `cd` to another
  * page and closing the panel within one session.
  */
-import type { Command, Context, Line, Pending, Printable, TerminalData } from './types';
+import type { Command, Context, Line, Printable, TerminalData } from './types';
 
 const LINES_KEY = 'terminal:lines';
 const HISTORY_KEY = 'terminal:history';
@@ -108,20 +108,6 @@ export function mountTerminal(root: HTMLElement, data: TerminalData, commands: C
 			scrollDown();
 		}
 		store(LINES_KEY, lines);
-	}
-
-	function loading(): Pending {
-		const line: Line = [{ text: t('term.loading'), role: 'muted' }];
-		print(line);
-		return {
-			done(...items) {
-				const at = lines.indexOf(line);
-				if (at < 0) return print(...items);
-				lines.splice(at, 1, ...items.map(toLine));
-				store(LINES_KEY, lines);
-				renderAll();
-			},
-		};
 	}
 
 	function clear() {
@@ -229,7 +215,6 @@ export function mountTerminal(root: HTMLElement, data: TerminalData, commands: C
 		history,
 		t,
 		print,
-		loading,
 		clear,
 		close,
 		navigate: (href) => location.assign(href),

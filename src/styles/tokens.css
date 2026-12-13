@@ -14,15 +14,9 @@
 	--surface: #161618;
 	--surface-hover: #1c1c1f;
 	--surface-inset: #111113;
-	/* Tiles on the dashboard: the surfaces above, see-through to the glow. */
-	--surface-glass: rgb(22 22 24 / 0.55);
 	/* Phone navigation pinned over the page: the page background, nearly
 	   opaque, so text scrolling under it never competes with the links. */
 	--nav-glass: rgb(14 14 16 / 0.9);
-	--surface-glass-hover: rgb(28 28 31 / 0.62);
-	/* Small popover over the page (Last.fm in the Dev Log footer). */
-	--surface-popover: #19191c;
-	--border-popover: #34343a;
 
 	/* Borders */
 	--border: rgb(255 255 255 / 0.08);
@@ -57,36 +51,14 @@
 	   (skeletons, empty bars). The subtle one is for non-essential detail. */
 	--accent-foreground-subtle: rgb(14 14 16 / 0.7);
 	--accent-inset: rgb(14 14 16 / 0.14);
-	/* Contribution levels 1–4: the accent at rising strength, so the chart
-	   shares the one palette (docs/design.md §2). Level 0 is --surface-inset. */
-	--contrib-level-1: rgb(255 36 69 / 0.25);
-	--contrib-level-2: rgb(255 36 69 / 0.45);
-	--contrib-level-3: rgb(255 36 69 / 0.7);
-	--contrib-level-4: var(--accent);
 
-	/* Blurred accent glow behind the dashboard tiles (docs/design.md §1). At its
-	   peak under --surface-glass, --text-muted keeps 4.6:1; the accent there is
-	   only icons, charts and dots, which need 3:1. */
+	/* Glass over a blurred accent glow: samples in the dev accent lab (/dev/accent). */
 	--glow: rgb(255 36 69 / 0.28);
-	/* Light on the tile edges around the cursor (dashboard). */
-	--spotlight: rgb(255 36 69 / 0.6);
-	/* Sheen sweeping over a tile that waits for its data. */
-	--shimmer: rgb(255 255 255 / 0.05);
+	--surface-glass: rgb(22 22 24 / 0.55);
 
 	/* Scrim over photos and covers, so text on them keeps AA contrast (docs/design.md §1). */
 	--scrim: rgb(0 0 0 / 0.85);
 	--scrim-soft: rgb(0 0 0 / 0.5);
-
-	/* Social tiles: the brand colour as a gradient under a white logo and name.
-	   Each end keeps white text at AA (4.5:1 or more). */
-	--brand-discord: linear-gradient(135deg, #5865f2, #4752c4);
-	--brand-instagram: linear-gradient(135deg, #cc2366, #e0303c);
-	--brand-github: linear-gradient(135deg, #2f3542, #1f4fa8);
-	--brand-linkedin: linear-gradient(135deg, #0a66c2, #004182);
-	--brand-foreground: #ffffff;
-
-	/* The rest of a chart after its ranked parts (accent, then greys). */
-	--chart-rest: rgb(255 255 255 / 0.12);
 
 	/* Elevation */
 	--shadow-tile: 0 8px 24px rgb(0 0 0 / 0.32);
@@ -96,8 +68,6 @@
 	/* Radii */
 	--radius-tile: 20px;
 	--radius-inset: 10px;
-	/* Slim chart bars, where a larger radius would turn them into pills. */
-	--radius-bar: 4px;
 	--radius-pill: 999px;
 
 	/* Spacing scale — every gap, margin and padding comes from here. */
@@ -113,7 +83,6 @@
 
 	/* Tile padding */
 	--tile-padding: var(--space-2xl);
-	--tile-padding-dense: var(--space-xl);
 
 	/* Page frame */
 	--page-gutter: var(--space-xl);
@@ -124,24 +93,12 @@
 	--size-icon-button: 44px;
 	--size-nav-control: 28px;
 	--size-avatar: 96px;
-	--size-avatar-lg: 160px;
-	--size-feature-icon: 36px;
-	--size-mobile-bar: 68px;
 	--nav-link-padding-x: 14px;
 	--dossier-profile-width: 320px;
 	--dossier-period-width: 110px;
-	--dashboard-row-min: 84px;
-	--launcher-min: 140px;
 	--project-lead-min: 320px;
 	/* Cover thumbnail in a project row (16:10). */
 	--project-thumb-width: 192px;
-	/* Tick circle beside a goal step. */
-	--size-goal-mark: 16px;
-	--size-teaser: 44px;
-	--size-popover: 250px;
-	--size-book-cover: 72px;
-	--size-book-cover-small: 48px;
-	--featured-shot-min: 160px;
 	/* Home featured carousel: one height for every slide, so a project
 	   without a screenshot does not change the card. */
 	--featured-slide-height: 280px;
@@ -167,16 +124,12 @@
 		var(--featured-scrim-soft) 60%,
 		var(--featured-scrim-solid) 80%
 	);
-	--gallery-column: 460px;
 	/* Project detail page (docs/koncept.md §3.2): a wider column than a case study's text, the
 	   gallery strip with the next shot peeking in, every shot in the same frame. */
 	--project-detail-width: 960px;
 	--project-slide-width: 88%;
 	--project-shot-ratio: 16 / 10;
-	--size-social-row: 80px;
 	--size-bar: 6px;
-	--size-contrib-gap: 3px;
-	--size-segment-gap: 2px;
 
 	/* Width of the navigation band: the wordmark sits at its left edge and the
 	   controls at its right, so this value sets how far both sit from the
@@ -187,7 +140,6 @@
 
 	/* Grid gaps */
 	--grid-gap: var(--space-lg);
-	--grid-gap-dense: var(--space-md);
 
 	/* Type scale */
 	--size-label: 11px;
@@ -196,17 +148,12 @@
 	--size-title: 17px;
 	--size-hero: clamp(28px, 1.5rem + 1.6vw, 36px);
 	--size-number: clamp(32px, 1.5rem + 2.4vw, 48px);
-	--size-number-short: 36px;
-	/* The one main value of a Dev Log card, the same in all five (docs/design.md §3). */
-	--size-value: clamp(24px, 1.25rem + 0.6vw, 30px);
 	--tracking-label: 0.08em;
 
 	/* Terminal panel (docs/design.md §5): above the navigation and the skip link. */
 	--z-terminal: 100;
 	/* Phone navigation pinned to the top: above the page, under the terminal. */
 	--z-nav: 50;
-	/* Footer popover: above the tiles, under the navigation and the terminal. */
-	--z-popover: 40;
 	--terminal-height: 45vh;
 	--terminal-height-mobile: 70dvh;
 	--terminal-max-height: 640px;
@@ -214,13 +161,9 @@
 	/* Below this, phones zoom into a focused input. */
 	--size-input-min: 16px;
 
-	/* Dashboard glow: two drifting blobs, blurred far past their edges. */
-	--glow-size: 60vmax;
-	--glow-blur: 120px;
-	/* Frosts what shows through a dashboard tile. */
+	/* Frosts the page under the pinned phone navigation. */
 	--glass-blur: 16px;
-	/* Reach of the light around the cursor on the tile edges. */
-	--spotlight-size: 260px;
+
 
 	/* Motion */
 	--ease-out: cubic-bezier(0.2, 0.8, 0.4, 1);
@@ -230,32 +173,7 @@
 	--duration-terminal-close: 150ms;
 	--duration-nav: 200ms;
 	--duration-blink: 1s;
-	--duration-glow: 48s;
-	--duration-shimmer: 1.4s;
 
-	/* Dashboard intro (src/scripts/intro.ts), about 1.5 s in all: tiles come
-	   in along the diagonal over `spread`, each for `intro`; their insides
-	   start `inner` after the tile. On the first visit in a session and on
-	   every click on Dashboard in the navigation. */
-	--intro-spread: 550ms;
-	--duration-intro: 700ms;
-	--intro-inner: 250ms;
-	--duration-grow: 800ms;
-	--intro-cell-step: 10ms;
-	--intro-type-step: 90ms;
-	--intro-rise: 12px;
-	/* Desktop only: blur on many large tiles can stutter on phones. */
-	--intro-blur: 8px;
 	/* How far a clickable tile rises on hover. */
 	--lift: -2px;
-	/* The smaller rise of a tile that is not clickable (dashboard only). */
-	--lift-subtle: -1px;
-}
-
-/* Short desktop screens (1280×720): the dashboard's four rows leave a 1×1
-   tile too little height for a 48px number and a line under it (docs/design.md §4). */
-@media (min-width: 1024px) and (max-height: 820px) {
-	:root {
-		--size-number: var(--size-number-short);
-	}
 }
