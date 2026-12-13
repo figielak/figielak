@@ -87,6 +87,7 @@ npm run build && npx wrangler deploy --dry-run          # sprawdza wrangler.json
 
 | Objaw | Przyczyna | Rozwiązanie |
 |---|---|---|
+| Krok *Deploy to Cloudflare* pada od razu, w logu `wrangler --version` 3.x | domyślny Wrangler akcji (3.90) nie czyta `wrangler.jsonc` | `wranglerVersion` w deploy.yml musi wskazywać Wranglera 4 |
 | Deploy pada przy podpinaniu domeny (rekord DNS już istnieje) | w strefie został stary rekord `A`/`AAAA`/`CNAME` dla `figielak.dev` | usuń go (krok 1.3) i uruchom deploy ponownie |
 | Deploy pada z `Authentication error` / `10000` | zły lub wygasły token albo brak uprawnienia do strefy | nowy token z szablonu *Edit Cloudflare Workers* ze strefą `figielak.dev` |
 | Stare adresy zwracają 404 zamiast 301 | `_redirects` nie trafił do `dist/` | plik musi leżeć w `public/`; sprawdź `ls dist/_redirects` po buildzie |
