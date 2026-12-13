@@ -42,14 +42,14 @@
 ]
 
 #section[Projekty][
-  #entry(link("https://figielak.dev", "figielak.dev"), [Strona osobista z żywym dashboardem],
-    meta: [Astro · TypeScript · Docker · Google Cloud Run · Cloudflare · Firestore])[
-    Wizytówka i dashboard z danymi na żywo (GitHub, WakaTime, Last.fm, pogoda, homelab) z własnych
-    endpointów API; deploy z GitHub Actions na Cloud Run.
+  #entry(link("https://figielak.dev", "figielak.dev"), [Strona osobista],
+    meta: [Astro · TypeScript · MDX · Cloudflare · GitHub Actions])[
+    Statyczna wizytówka i projekty z opisami w MDX, po polsku i angielsku, z własnym systemem
+    wizualnym na tokenach; deploy z GitHub Actions na Cloudflare.
   ]
-  #entry("Homelab", [Agent statystyk homelaba], meta: [Docker · Raspberry Pi · Linux])[
-    Kontener na Raspberry Pi, który co minutę zbiera zużycie maszyny, uptime usług i blokadę reklam
-    i wysyła zanonimizowane dane na dashboard.
+  #entry("Homelab", [Serwer domowy], meta: [Docker · Raspberry Pi · Linux · Tailscale])[
+    Usługi w Dockerze za Caddy, DNS z blokadą reklam i dostęp tylko przez Tailscale; własny agent
+    co minutę zbiera zużycie maszyny i stan usług.
   ]
 ]
 
