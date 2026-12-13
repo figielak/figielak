@@ -39,4 +39,5 @@ jobs:
           command: deploy
 
       - name: Smoke test
-        run: curl --fail --silent --show-error --retry 3 --output /dev/null https://figielak.dev/
+        # A fresh custom domain needs a moment before its DNS record resolves.
+        run: curl --fail --silent --show-error --retry 10 --retry-delay 15 --retry-all-errors --output /dev/null https://figielak.dev/
