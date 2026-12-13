@@ -9,7 +9,6 @@
 | [koncept.md](koncept.md) | wizja, widoki i odbiorcy, specyfikacja widoków, co dalej |
 | [design.md](design.md) | system wizualny: kafle, kolory, typografia, układ, interakcje, motywy, dostępność |
 | [architecture.md](architecture.md) | stack, hosting, struktura katalogów, i18n, wydajność |
-| [security.md](security.md) | publiczne repo: co może być jawne |
 | [decisions.md](decisions.md) | otwarte i podjęte decyzje z datą i powodem |
 | [deploy.md](deploy.md) | jednorazowa konfiguracja Cloudflare i GitHub Actions |
 

@@ -47,7 +47,7 @@ public/
   fonts/  cv/    # PDF-y CV
   _redirects  _headers   # reguły Cloudflare dla plików statycznych
 cv/              # źródła Typst i fonty CV
-docs/            # koncept.md, design.md, architecture.md (ten plik), security.md, decisions.md, deploy.md
+docs/            # koncept.md, design.md, architecture.md (ten plik), decisions.md, deploy.md
 wrangler.jsonc   # konfiguracja Cloudflare
 ```
 
